@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OG card source</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      body { background: #eef1f8; margin: 0; padding: 0; }
+      #cards { display: grid; gap: 24px; padding: 24px; }
+      .og {
+        width: 1200px;
+        height: 630px;
+        box-sizing: border-box;
+        padding: 64px;
+        background: var(--md-surface-container-low);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        position: relative;
+      }
+      .og__panel {
+        background: var(--md-primary-container);
+        color: var(--md-on-primary-container);
+        border-radius: 28px;
+        padding: 48px 52px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+      }
+      .og__top { display: flex; align-items: center; gap: 16px; }
+      .og__mark { width: 44px; height: auto; }
+      .og__brand { font: 500 26px/1 var(--md-font); letter-spacing: -0.01em; }
+      .og__eyebrow {
+        font: 600 15px/1 var(--md-font);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.72;
+      }
+      .og__title {
+        font: 600 62px/1.05 var(--md-font);
+        letter-spacing: -0.02em;
+        margin: 0;
+        max-width: 20ch;
+      }
+      .og__lede { font: 400 25px/1.4 var(--md-font); margin: 0; max-width: 34ch; opacity: 0.86; }
+      .og__foot {
+        font: 600 17px/1 var(--md-font);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--md-on-surface-variant);
+        margin: 0;
+        padding-top: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cards"></div>
+    <script>
+      var PAGES = [
+        { slug: 'home', eyebrow: 'Kiba Labs, LLC', title: '// Kiba Labs, LLC', lede: 'Makers of KibaOS: a calm, free, open-source desktop.' },
+        { slug: 'about', eyebrow: 'About us', title: 'A focused company, one platform.', lede: 'Who Kiba Labs is, and why KibaOS exists.' },
+        { slug: 'kibaos', eyebrow: 'KibaOS', title: 'Fast. Simple. Limitless.', lede: 'KibaDE on an Arch base, free forever under the GPL v3.' },
+        { slug: 'downloads', eyebrow: 'Download', title: 'Get KibaOS.', lede: 'Live USB first. Nothing written until you install.' },
+        { slug: 'hardware', eyebrow: 'Hardware · Funding stage', title: 'KBook.', lede: 'A 15.6-inch silver KibaOS laptop, designed and built by Kiba Labs.' },
+        { slug: 'funding', eyebrow: 'Funding', title: 'Fund the work.', lede: 'GitHub Sponsors pays for builds, security work and the KBook prototypes.' },
+        { slug: 'status', eyebrow: 'CI/CD', title: '// Build status', lede: 'Live CircleCI and GitHub Actions results for every KibaOS build.' },
+        { slug: 'docs', eyebrow: 'Documentation', title: 'From first boot onward.', lede: 'Install, first run, and everyday use.' },
+        { slug: 'technical', eyebrow: 'Technical', title: 'KibaDE on an Arch base.', lede: 'How the desktop, the fork and the image fit together.' },
+        { slug: 'compatibility', eyebrow: 'Compatibility', title: 'Test it on your hardware.', lede: 'What works today, and what to check before installing.' },
+        { slug: 'accessibility', eyebrow: 'Accessibility', title: 'Readable by default.', lede: 'Language and accessibility options come first here.' },
+        { slug: 'security', eyebrow: 'Security', title: 'Report it, fix it, ship it.', lede: 'How KibaOS handles vulnerabilities and updates.' },
+        { slug: 'changelog', eyebrow: 'Changelog', title: 'Release history.', lede: 'Every published KibaOS image, with dates and notes.' },
+        { slug: 'roadmap', eyebrow: 'Roadmap', title: 'Where this is going.', lede: 'What ships next, and what KibaOS will never add.' },
+        { slug: 'news', eyebrow: 'Newsroom', title: 'Announcements.', lede: 'Release notes and project news from Kiba Labs.' },
+        { slug: 'team', eyebrow: 'Team', title: 'The team behind KibaOS.', lede: 'Research, design, quality and open-source development.' },
+        { slug: 'contact', eyebrow: 'Contact', title: 'Talk to the people who build it.', lede: 'Questions, feedback and ideas go straight to the team.' },
+        { slug: 'directory', eyebrow: 'Directory', title: 'Every page, one place.', lede: 'The whole site and its machine-readable files.' },
+        { slug: 'legal', eyebrow: 'Legal', title: 'Licenses and terms.', lede: 'GPL v3, trademarks, and the rest of the fine print.' },
+        { slug: 'privacy', eyebrow: 'Privacy', title: 'Nothing collected.', lede: 'What KibaOS does and does not do with your data.' },
+        { slug: '404', eyebrow: 'Not found', title: '// 404', lede: 'That page moved or never existed. The directory has the rest.' }
+      ];
+
+      var host = document.getElementById('cards');
+      PAGES.forEach(function (page) {
+        var card = document.createElement('article');
+        card.className = 'og';
+        card.id = 'og-' + page.slug;
+
+        var panel = document.createElement('div');
+        panel.className = 'og__panel';
+
+        var top = document.createElement('div');
+        top.className = 'og__top';
+        top.innerHTML = '<svg class="og__mark" viewBox="205 262 190 160" aria-hidden="true">'
+          + '<g fill="#5e88ce" stroke="#5e88ce" stroke-width="14" stroke-linejoin="round">'
+          + '<path d="M221 404 L273 275 H379 L299 404 Z" />'
+          + '<path d="M329 407 L352 366 L381 407 Z" />'
+          + '</g></svg><span class="og__brand">KibaOS</span>';
+        panel.appendChild(top);
+        panel.appendChild(el('p', 'og__eyebrow', page.eyebrow));
+        panel.appendChild(el('h1', 'og__title', page.title));
+        panel.appendChild(el('p', 'og__lede', page.lede));
+        card.appendChild(panel);
+        card.appendChild(el('p', 'og__foot', 'kibaos.com · Kiba Labs, LLC'));
+        host.appendChild(card);
+      });
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        node.className = className;
+        node.textContent = text;
+        return node;
+      }
+
+      document.documentElement.setAttribute('data-og-ready', 'true');
+    </script>
+  </body>
+</html>

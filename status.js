@@ -4,6 +4,15 @@
   // status.json is only rewritten when results change, so a long gap between
   // updates is normal. Only flag it after a week.
   var STALE_AFTER_MS = 7 * 24 * 60 * 60 * 1000;
+
+  // Read-only check policy: opening or reloading the page re-reads status.json
+  // at most once every 25 minutes per browser. Between checks the previous
+  // payload is reused, so a refresh costs no network request at all.
+  var PING_MS = 25 * 60 * 1000;
+  var PING_KEY = 'kibaos.status.ping';
+  var CACHE_KEY = 'kibaos.status.payload';
+  var REFRESH_KEY = 'kibaos.status.refresh';
+  var REFRESH_API = 'https://api.github.com/repos/KibaLabsLLC/Website/actions/workflows/status.yml/runs?per_page=1';
   var UTC = { timeZone: 'UTC' };
 
   var STATUS = {
@@ -236,7 +245,11 @@
       return source.name + (source.ok ? ' reachable' : ' unavailable');
     });
     var text = 'Sources: ' + parts.join(' · ') + '. Generated ' + relative(data.generated_at)
-      + ' by scripts/fetch_status.py.';
+      + ' by scripts/fetch_status.py, which rewrites it only when the results change.';
+    var wait = minutesUntilPing();
+    text += wait > 0
+      ? ' Checked on this page load; the next read-only check is in ' + wait + ' minutes.'
+      : ' Checked on this page load, read-only.';
     var age = Date.now() - new Date(data.generated_at).getTime();
     if (age > STALE_AFTER_MS) {
       var days = Math.round(age / 86400000);
@@ -345,7 +358,305 @@
       }
     }
 
+    renderRunning(data);
+    renderHealth(data);
+    renderShipping(data);
+    renderRefreshHealth();
     renderSources(data);
+  }
+
+  function storeGet(store, key) {
+    try {
+      var raw = store.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storeSet(store, key, value) {
+    try {
+      store.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      /* storage can be full or blocked; the page still works */
+    }
+  }
+
+  function lastPing() {
+    return Number(storeGet(window.localStorage, PING_KEY)) || 0;
+  }
+
+  function minutesUntilPing() {
+    return Math.max(0, Math.ceil((PING_MS - (Date.now() - lastPing())) / 60000));
+  }
+
+  function loadStatus() {
+    var cached = storeGet(window.sessionStorage, CACHE_KEY);
+    if (cached && Date.now() - lastPing() < PING_MS) {
+      return Promise.resolve(cached);
+    }
+    return fetch('status.json', { cache: 'no-store', headers: { Accept: 'application/json' } })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        storeSet(window.sessionStorage, CACHE_KEY, data);
+        storeSet(window.localStorage, PING_KEY, Date.now());
+        return data;
+      })
+      .catch(function (error) {
+        if (cached) return cached;
+        throw error;
+      });
+  }
+
+  function fmtElapsed(seconds) {
+    if (seconds === null || seconds === undefined || isNaN(seconds) || seconds < 0) return '—';
+    var total = Math.round(seconds);
+    var hours = Math.floor(total / 3600);
+    var minutes = Math.floor((total % 3600) / 60);
+    var secs = total % 60;
+    if (hours) return hours + 'h ' + String(minutes).padStart(2, '0') + 'm';
+    if (minutes) return minutes + 'm ' + String(secs).padStart(2, '0') + 's';
+    return secs + 's';
+  }
+
+  function elapsedSince(value) {
+    if (!value) return null;
+    var stamp = new Date(value).getTime();
+    if (isNaN(stamp)) return null;
+    return (Date.now() - stamp) / 1000;
+  }
+
+  var runningTimer = null;
+
+  function tickTimers() {
+    Array.prototype.forEach.call(document.querySelectorAll('.run-list__elapsed[data-started]'), function (el) {
+      var value = elapsedSince(el.getAttribute('data-started'));
+      if (value === null) return;
+      el.textContent = fmtElapsed(value);
+    });
+  }
+
+  function renderRunning(data) {
+    var list = document.querySelector('#running-list');
+    if (!list) return;
+    list.textContent = '';
+    var jobs = data.running || [];
+    if (!jobs.length) {
+      list.appendChild(node('li', 'run-list__empty',
+        'Nothing is building right now. The next push to main appears here while it runs.'));
+      if (runningTimer) {
+        clearInterval(runningTimer);
+        runningTimer = null;
+      }
+      return;
+    }
+    jobs.forEach(function (run) {
+      var item = node('li', 'run-list__item');
+      var main = node('div', 'run-list__main');
+      main.appendChild(node('span', 'run-list__name', run.workflow));
+      main.appendChild(node('span', 'run-list__meta',
+        run.repo_name + ' · ' + provider(run)
+        + (run.build ? ' · ' + run.build : '')
+        + (run.commit ? ' · ' + run.commit : '')));
+      item.appendChild(main);
+
+      var side = node('div', 'run-list__side');
+      side.appendChild(pill(run.status));
+      var clock = node('span', 'run-list__elapsed');
+      if (run.started_at) {
+        clock.setAttribute('data-started', run.started_at);
+        clock.textContent = fmtElapsed(elapsedSince(run.started_at));
+      } else {
+        clock.textContent = 'waiting';
+      }
+      side.appendChild(clock);
+      item.appendChild(side);
+
+      if (run.url) {
+        var link = node('a', 'run-list__link', 'Open run');
+        link.href = run.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.appendChild(link);
+      }
+      list.appendChild(item);
+    });
+
+    if (runningTimer) clearInterval(runningTimer);
+    runningTimer = setInterval(tickTimers, 30000);
+  }
+
+  function healthCard(title, intro, rows, emptyText) {
+    var card = node('article', 'health-card');
+    card.appendChild(node('h3', 'health-card__title', title));
+    card.appendChild(node('p', 'health-card__intro', intro));
+    var list = node('ul', 'health-list');
+    if (!rows.length) {
+      list.appendChild(node('li', 'health-list__empty', emptyText));
+    } else {
+      rows.forEach(function (row) {
+        var item = node('li', 'health-list__item');
+        var body = node('div');
+        body.appendChild(node('span', 'health-list__name', row.workflow));
+        body.appendChild(node('span', 'health-list__meta', row.repo_name + ' · ' + row.detail));
+        item.appendChild(body);
+        item.appendChild(node('span', 'health-list__value', row.value));
+        if (row.url) {
+          var link = node('a', 'health-list__link', 'Open run');
+          link.href = row.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          item.appendChild(link);
+        }
+        list.appendChild(item);
+      });
+    }
+    card.appendChild(list);
+    return card;
+  }
+
+  function renderHealth(data) {
+    var grid = document.querySelector('#health-grid');
+    if (!grid) return;
+    grid.textContent = '';
+    var health = data.health || {};
+    var flaky = (health.flaky || []).map(function (item) {
+      return {
+        workflow: item.workflow,
+        repo_name: item.repo_name,
+        detail: item.failures + ' of ' + item.runs + ' recent runs failed',
+        value: item.flips + ' switches',
+        url: item.url
+      };
+    });
+    var trend = (health.trend || []).map(function (item) {
+      return {
+        workflow: item.workflow,
+        repo_name: item.repo_name,
+        detail: fmtDuration(item.before_s) + ' → ' + fmtDuration(item.recent_s),
+        value: (item.change_percent > 0 ? '+' : '') + item.change_percent + '%',
+        url: item.url
+      };
+    });
+    grid.appendChild(healthCard('Flaky workflows',
+      'Alternating pass and fail in the last few runs, rather than a clean break.',
+      flaky, 'No workflow is alternating between pass and fail.'));
+    grid.appendChild(healthCard('Build-time drift',
+      'Median duration of the newest three runs against the three before them.',
+      trend, 'No workflow moved by 25% or more.'));
+  }
+
+  function shipCard(title, intro, rows) {
+    var card = node('article', 'ship-card');
+    card.appendChild(node('h3', 'ship-card__title', title));
+    card.appendChild(node('p', 'ship-card__intro', intro));
+    var list = node('ul', 'ship-card__rows');
+    rows.forEach(function (row) {
+      var item = node('li');
+      item.appendChild(node('span', 'ship-card__label', row.label));
+      if (row.href) {
+        var link = node('a', 'ship-card__value', row.value);
+        link.href = row.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.appendChild(link);
+      } else {
+        item.appendChild(node('span', 'ship-card__value', row.value));
+      }
+      list.appendChild(item);
+    });
+    card.appendChild(list);
+    return card;
+  }
+
+  function renderShipping(data) {
+    var grid = document.querySelector('#ship-grid');
+    if (!grid) return;
+    grid.textContent = '';
+    var shipping = data.shipping || {};
+    var release = data.release || {};
+    var built = shipping.built;
+    var published = shipping.published || (release.ok ? release : null);
+
+    grid.appendChild(shipCard('Newest green image build',
+      'The last successful CircleCI image build on main in this window.', [
+        { label: 'Build', value: built ? (built.build || '—') : 'not in this window' },
+        { label: 'Commit', value: built ? (built.commit || '—') : '—' },
+        { label: 'Finished', value: built ? fmtWhen(built.finished_at) : '—' },
+        { label: 'Run', value: built && built.url ? 'open in CircleCI' : '—', href: built ? built.url : null }
+      ]));
+
+    if (published) {
+      grid.appendChild(shipCard('Newest published image', release.ok
+        ? 'The file SourceForge lists most recently, with the build number it reports.'
+        : 'The release feed could not be read for this update.', [
+        { label: 'File', value: published.file || '—', href: published.url },
+        { label: 'Reports build', value: published.image_build ? '#' + published.image_build : 'unknown' },
+        { label: 'Published', value: published.published_at ? fmtWhen(published.published_at) : '—' },
+        { label: 'Checksum', value: release.checksum_file || 'listed on SourceForge', href: release.checksum_url || release.project_url }
+      ]));
+    } else {
+      grid.appendChild(shipCard('Newest published image',
+        'The release feed could not be read for this update.', []));
+    }
+
+    var verdict = document.querySelector('[data-ship-verdict]');
+    if (verdict) {
+      if (built && published && published.image_build && built.build
+          && built.build.replace('#', '') === String(published.image_build)) {
+        verdict.textContent = 'The published image reports build ' + published.image_build
+          + ', which matches the newest green image build on main.';
+        verdict.setAttribute('data-tone', 'ok');
+      } else if (published && published.image_build) {
+        verdict.textContent = 'The published image reports build ' + published.image_build
+          + '. The newest green image build in this window is '
+          + (built ? (built.build || 'unavailable') : 'not available')
+          + ', so the download predates the runs shown above.';
+        verdict.setAttribute('data-tone', 'info');
+      } else {
+        verdict.textContent = 'Provenance is unavailable for this update; SourceForge lists the files and checksums.';
+        verdict.setAttribute('data-tone', 'info');
+      }
+    }
+  }
+
+  function renderRefreshHealth() {
+    var target = document.querySelector('[data-refresh-health]');
+    if (!target) return;
+    // localStorage, so the 25-minute window is shared between tabs and the
+    // unauthenticated GitHub API allowance is not spent per tab.
+    var cached = storeGet(window.localStorage, REFRESH_KEY);
+    var fresh = cached && Date.now() - cached.at < PING_MS;
+    if (fresh) {
+      applyRefresh(target, cached.run);
+      return;
+    }
+    fetch(REFRESH_API, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (payload) {
+        var run = (payload.workflow_runs || [])[0] || null;
+        storeSet(window.localStorage, REFRESH_KEY, { at: Date.now(), run: run });
+        applyRefresh(target, run);
+      })
+      .catch(function () {
+        target.textContent = 'Refresh job status unavailable';
+      });
+  }
+
+  function applyRefresh(target, run) {
+    if (!run) {
+      target.textContent = 'Refresh job has not run yet';
+      return;
+    }
+    var when = run.updated_at || run.run_started_at || run.created_at;
+    target.textContent = 'Refresh job last ran ' + relative(when)
+      + (run.conclusion === 'success' ? ' and succeeded' : run.conclusion ? ' (' + run.conclusion + ')' : ' and is still running');
   }
 
   function fail(error) {
@@ -407,12 +718,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     if (!document.querySelector('[data-status-overall]')) return;
-    fetch('status.json', { cache: 'no-store' })
-      .then(function (response) {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
-      })
-      .then(render)
-      .catch(fail);
+    loadStatus().then(render).catch(fail);
   });
 })();

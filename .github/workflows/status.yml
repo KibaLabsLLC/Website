@@ -33,14 +33,17 @@ jobs:
           CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
         run: python3 scripts/fetch_status.py
 
-      - name: Commit status.json when it changed
+      - name: Commit generated status files when they changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status.json
+          git add status.json status-badge.svg status.xml
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
             git commit -m "Update build status"
+            # The discovery workflow also pushes to main; rebase so a commit made
+            # in the same minute lands instead of failing the job.
+            git pull --rebase --autostash origin main
             git push
           fi

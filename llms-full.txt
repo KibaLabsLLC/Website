@@ -65,7 +65,7 @@ KibaOS asks for accessibility preferences during first-run setup, before the des
 - Home (https://kibaos.com/) is the company home page of Kiba Labs, LLC, with its summarized mission statement: to put a calm, simple desktop in front of everyone, as free and open-source software that never collects or sells your data.
 - About (https://kibaos.com/about.html): the company and its values.
 - Site directory (https://kibaos.com/directory.html): a simple navigation hub listing every page of the site, grouped by section.
-- Team (https://kibaos.com/team.html): the four people behind the project.
+- Team (https://kibaos.com/team.html): the engineering team behind the project.
 - Downloads (https://kibaos.com/downloads.html): getting and verifying KibaOS.
 - Documentation (https://kibaos.com/docs.html): installing, first run, everyday use, updates.
 - Newsroom (https://kibaos.com/news.html): announcements and where they are published.
@@ -82,3 +82,8 @@ KibaOS asks for accessibility preferences during first-run setup, before the des
 Machine-readable files: sitemap at https://kibaos.com/sitemap.xml, Atom feed at https://kibaos.com/feed.xml, security policy at https://kibaos.com/.well-known/security.txt, site manifest at https://kibaos.com/site.webmanifest, crawling rules at https://kibaos.com/robots.txt.
 
 This site is copyright © 2026 Kiba Labs, LLC. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries. Chromium is an open-source browser project.
+
+## Hardware and funding
+- KBook (https://kibaos.com/hardware.html): funding-stage 15.6-inch silver laptop with KibaOS preinstalled; target specification, not for sale.
+- Funding (https://kibaos.com/funding.html): sponsorship through GitHub Sponsors funds build infrastructure, security work, prototypes and certification.
+

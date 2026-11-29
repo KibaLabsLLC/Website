@@ -15,11 +15,28 @@ import statistics
 import sys
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+import re
+from email.utils import parsedate_to_datetime
+from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / 'status.json'
+BADGE_OUTPUT = ROOT / 'status-badge.svg'
+FEED_OUTPUT = ROOT / 'status.xml'
+SITE = 'https://kibaos.com/'
+SOURCEFORGE_RSS = 'https://sourceforge.net/projects/kibaos/rss?path=/'
+# SourceForge lists the ISO next to checksum/signature helper files; those are
+# not releases, so they never win as "latest published file".
+AUX_SUFFIXES = ('.txt', '.md5', '.sha256', '.sha1', '.asc', '.sig', '.sha512', '.json')
+# A workflow that keeps flipping between pass and fail is flaky, not broken.
+FLAKY_MIN_RUNS = 3
+FLAKY_MIN_FLIPS = 2
+TREND_MIN_RUNS = 6
+TREND_MIN_PERCENT = 25
 USER_AGENT = 'kibaos-status/1.0 (+https://kibaos.com/status.html)'
 
 # Projects watched by the status page.
@@ -331,6 +348,296 @@ def collect_incidents(runs, generated):
     return incidents[:4]
 
 
+def http_text(url, headers=None):
+    request = urllib.request.Request(url, headers={'User-Agent': USER_AGENT, **(headers or {})})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode('utf-8', 'replace')
+
+
+def parse_rss_time(value):
+    if not value:
+        return None
+    try:
+        parsed = parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
+
+
+def collect_release():
+    """Read the newest published file from the SourceForge project feed."""
+    try:
+        raw = http_text(SOURCEFORGE_RSS, {'Accept': 'application/rss+xml'})
+        root = ET.fromstring(raw)
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError, ET.ParseError) as error:
+        return {'ok': False, 'detail': 'release feed unavailable: %s' % (error,)}
+
+    files = {}
+    build_file = None
+    for item in root.iter('item'):
+        title = (item.findtext('title') or '').strip()
+        link = (item.findtext('link') or '').strip()
+        if not link:
+            continue
+        name = title.rsplit('/', 1)[-1] or link.rsplit('/', 2)[-2]
+        if name.startswith('last-iso-build-number'):
+            build_file = link
+            continue
+        media = item.find('{http://video.search.yahoo.com/mrss/}content')
+        size = None
+        if media is not None:
+            try:
+                size = int(media.get('filesize') or 0) or None
+            except (TypeError, ValueError):
+                size = None
+        files[name] = {
+            'file': name,
+            'path': title or ('/' + name),
+            'url': link,
+            'published_at': iso(parse_rss_time(item.findtext('pubDate'))),
+            'size_bytes': size,
+            '_when': parse_rss_time(item.findtext('pubDate')),
+        }
+
+    def newest(items):
+        return max(items, key=lambda c: c['_when'] or datetime.min.replace(tzinfo=timezone.utc))
+
+    # Prefer the installable image; the OTA package is only a fallback.
+    images = [f for name, f in files.items() if name.lower().endswith('.iso')]
+    updates = [f for name, f in files.items() if name.lower().endswith(('.tar.gz', '.tar.xz', '.img'))]
+    others = [f for name, f in files.items() if not name.lower().endswith(AUX_SUFFIXES)]
+    pool = images or updates or others
+    if not pool:
+        return {'ok': False, 'detail': 'no published files in the release feed'}
+
+    latest = dict(newest(pool))
+    latest.pop('_when', None)
+    name = latest['file']
+    kind = 'image' if name.lower().endswith('.iso') else ('update' if name in {u['file'] for u in updates} else 'file')
+    checksum = files.get(name + '.sha256') or files.get(name + '.md5')
+    stem = name
+    for suffix in ('.tar.gz', '.tar.xz', '.iso', '.img', '.xz'):
+        if stem.lower().endswith(suffix):
+            stem = stem[: -len(suffix)]
+            break
+    match = re.search(r'[vV]?(\d{2,})', stem)
+    version = ('v' + match.group(1)) if match else None
+
+    image_build = None
+    if build_file:
+        try:
+            image_build = http_text(build_file).strip()[:12] or None
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
+            image_build = None
+
+    latest.update({
+        'ok': True,
+        'detail': 'SourceForge project kibaos',
+        'kind': kind,
+        'version': version,
+        'checksum_file': checksum['file'] if checksum else None,
+        'checksum_url': checksum['url'] if checksum else None,
+        'image_build': image_build or (version.lstrip('vV') if version else None),
+        'project_url': 'https://sourceforge.net/projects/kibaos/files/',
+    })
+    return latest
+
+
+def collect_running(runs):
+    """Jobs that are in progress right now, newest first."""
+    live = [r for r in runs if r['status'] in ('running', 'queued', 'on_hold')]
+    live.sort(key=sort_key, reverse=True)
+    return live[:8]
+
+
+def collect_health(runs):
+    """Flaky workflows and build-time drift, both from the run history we already hold."""
+    groups = {}
+    for run in runs:
+        if run['status'] not in ('success', 'failed'):
+            continue
+        groups.setdefault((run['repo'], run['workflow']), []).append(run)
+
+    flaky = []
+    trends = []
+    for (repo, workflow), history in groups.items():
+        history.sort(key=sort_key, reverse=True)
+        window = history[:8]
+        if len(window) >= FLAKY_MIN_RUNS:
+            flip_count = sum(1 for a, b in zip(window, window[1:]) if a['status'] != b['status'])
+            outcomes = {r['status'] for r in window}
+            if flip_count >= FLAKY_MIN_FLIPS and len(outcomes) == 2:
+                flaky.append({
+                    'repo': repo,
+                    'repo_name': repo_name(repo),
+                    'workflow': workflow,
+                    'flips': flip_count,
+                    'runs': len(window),
+                    'failures': sum(1 for r in window if r['status'] == 'failed'),
+                    'url': window[0]['url'],
+                })
+        durations = [r['duration_s'] for r in window if r['duration_s']]
+        if len(durations) >= TREND_MIN_RUNS:
+            recent = statistics.median(durations[:3])
+            before = statistics.median(durations[3:6])
+            if before >= 30:
+                change = (recent - before) / before * 100
+                if abs(change) >= TREND_MIN_PERCENT:
+                    trends.append({
+                        'repo': repo,
+                        'repo_name': repo_name(repo),
+                        'workflow': workflow,
+                        'recent_s': int(recent),
+                        'before_s': int(before),
+                        'change_percent': int(round(change)),
+                        'url': window[0]['url'],
+                    })
+
+    flaky.sort(key=lambda item: item['flips'], reverse=True)
+    trends.sort(key=lambda item: abs(item['change_percent']), reverse=True)
+    return {'flaky': flaky[:4], 'trend': trends[:4]}
+
+
+def collect_shipping(runs, release):
+    """The newest green image build, so a download can be traced to a commit."""
+    greens = [r for r in runs
+              if r['provider'] == 'circleci' and r['repo'] == PRIMARY_REPO
+              and r['status'] == 'success' and r['is_default_branch']]
+    built = None
+    if greens:
+        best = max(greens, key=lambda r: parse_time(r['finished_at']) or sort_key(r))
+        built = {
+            'workflow': best['workflow'],
+            'build': best['build'],
+            'commit': best['commit'],
+            'branch': best['branch'],
+            'finished_at': best['finished_at'],
+            'url': best['url'],
+        }
+    published = None
+    if release and release.get('ok'):
+        published = {
+            'file': release.get('file'),
+            'url': release.get('url'),
+            'published_at': release.get('published_at'),
+            'image_build': release.get('image_build'),
+        }
+    return {'built': built, 'published': published}
+
+
+def badge_label(state):
+    return {
+        'operational': 'builds passing',
+        'degraded': 'build failing',
+        'partial': 'partial data',
+    }.get(state, 'data unavailable')
+
+
+def render_badge(state):
+    label = badge_label(state)
+    tones = {
+        'operational': ('#e7f7ee', '#2f7a54'),
+        'degraded': ('#fdeaea', '#a63a3a'),
+        'partial': ('#e2e8f5', '#2f4a7a'),
+        'unknown': ('#eceff7', '#475670'),
+    }
+    background, foreground = tones.get(state, tones['unknown'])
+    width = 34 + int(len(label) * 7.1)
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="28" role="img" '
+        'aria-label="KibaOS build status: %s">\n'
+        '  <title>KibaOS build status: %s</title>\n'
+        '  <rect width="%d" height="28" rx="14" fill="%s"/>\n'
+        '  <circle cx="16" cy="14" r="4.5" fill="%s"/>\n'
+        '  <text x="28" y="18.5" font-family="Figtree, Roboto, system-ui, sans-serif" '
+        'font-size="12" font-weight="600" fill="%s">%s</text>\n'
+        '</svg>\n' % (width, label, label, width, background, foreground, foreground, label)
+    )
+
+
+def feed_updated(incidents):
+    """Feed timestamps must only move when an incident does, or the file churns."""
+    stamps = []
+    for incident in incidents:
+        for key in ('resolved_at', 'last_failure_at', 'first_failure_at'):
+            when = parse_time(incident.get(key))
+            if when:
+                stamps.append(when)
+    if stamps:
+        return iso(max(stamps))
+    previous = None
+    if FEED_OUTPUT.exists():
+        try:
+            match = re.search(r'<updated>(.*?)</updated>', FEED_OUTPUT.read_text(encoding='utf-8'))
+            previous = match.group(1) if match else None
+        except OSError:
+            previous = None
+    return previous or '2026-01-01T00:00:00Z'
+
+
+def render_feed(incidents, state, title, summary):
+    """Atom feed of build incidents, so an outage is subscribable."""
+    stamp = feed_updated(incidents)
+    entries = []
+    for incident in incidents:
+        when = incident['last_failure_at'] or incident['first_failure_at'] or stamp
+        resolved = bool(incident.get('resolved_at'))
+        head = '%s %s on %s' % (
+            incident['workflow'],
+            'recovered' if resolved else 'failed',
+            incident.get('branch') or DEFAULT_BRANCH,
+        )
+        body = '%s · %s. %d failed run(s).' % (
+            incident['repo_name'],
+            'CircleCI' if incident['provider'] == 'circleci' else 'GitHub Actions',
+            incident['failed_runs'],
+        )
+        if resolved:
+            body += ' Recovered %s.' % incident['resolved_at']
+        slug = '%s-%s-%s' % (incident['repo'], incident['workflow'],
+                             incident['first_failure_at'] or when)
+        entries.append(
+            '  <entry>\n'
+            '    <title>%s</title>\n'
+            '    <id>%sstatus.xml#%s</id>\n'
+            '    <updated>%s</updated>\n'
+            '    <link rel="alternate" href="%s"/>\n'
+            '    <summary>%s</summary>\n'
+            '    <category term="%s"/>\n'
+            '  </entry>\n' % (
+                escape(head), SITE, quote(slug, safe=''), when,
+                escape(incident['url'] or SITE + 'status.html'),
+                escape(body), 'resolved' if resolved else 'ongoing',
+            )
+        )
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        '  <title>KibaOS build incidents</title>\n'
+        '  <subtitle>%s</subtitle>\n'
+        '  <id>%sstatus.xml</id>\n'
+        '  <link rel="self" href="%sstatus.xml"/>\n'
+        '  <link rel="alternate" href="%sstatus.html"/>\n'
+        '  <updated>%s</updated>\n'
+        '  <author><name>Kiba Labs, LLC</name><uri>%s</uri></author>\n'
+        '%s'
+        '</feed>\n' % (escape(summary), SITE, SITE, SITE, stamp, SITE, ''.join(entries))
+    )
+
+
+def write_text_if_changed(text, path):
+    if path.exists():
+        try:
+            if path.read_text(encoding='utf-8') == text:
+                return False
+        except OSError:
+            pass
+    path.write_text(text, encoding='utf-8')
+    return True
+
+
 def write_if_changed(payload):
     """Write status.json only when the results differ from the file on disk.
 
@@ -389,6 +696,8 @@ def main():
 
     state = overall_state(pipelines, sources)
     title, summary = summarise(pipelines, sources, state, generated)
+    release = collect_release()
+    incidents = collect_incidents(runs, generated)
 
     payload = {
         'version': 1,
@@ -397,15 +706,25 @@ def main():
         'overall': {'state': state, 'title': title, 'summary': summary},
         'sources': sources,
         'stats': collect_stats(runs, generated),
+        'running': collect_running(runs),
+        'health': collect_health(runs),
+        'release': release,
+        'shipping': collect_shipping(runs, release),
         'pipelines': pipelines,
         'runs': runs[:RUNS_IN_OUTPUT],
-        'incidents': collect_incidents(runs, generated),
+        'incidents': incidents,
     }
 
     changed = write_if_changed(payload)
-    print('%s %s: %d pipeline(s), %d run(s), %d incident(s), state=%s'
+    badge_written = write_text_if_changed(render_badge(state), BADGE_OUTPUT)
+    feed_written = write_text_if_changed(render_feed(incidents, state, title, summary),
+                                         FEED_OUTPUT)
+    print('%s %s: %d pipeline(s), %d run(s), %d running, %d incident(s), state=%s'
           % ('wrote' if changed else 'kept', OUTPUT.name, len(payload['pipelines']),
-             len(payload['runs']), len(payload['incidents']), state))
+             len(payload['runs']), len(payload['running']), len(payload['incidents']), state))
+    print('%s %s, %s %s'
+          % ('wrote' if badge_written else 'kept', BADGE_OUTPUT.name,
+             'wrote' if feed_written else 'kept', FEED_OUTPUT.name))
 
 
 if __name__ == '__main__':

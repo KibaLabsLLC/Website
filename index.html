@@ -11,14 +11,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KibaOS" />
     <meta property="og:url" content="https://kibaos.com/" />
-    <meta property="og:image" content="https://kibaos.com/og-image.png" />
+    <meta property="og:image" content="https://kibaos.com/og/home.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="// Kiba Labs, LLC — makers of KibaOS" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kiba Labs, LLC — Makers of KibaOS" />
     <meta name="twitter:description" content="Kiba Labs, LLC makes KibaOS: a calm, free, open-source desktop that never collects or sells your data. Our mission, how we work, and what we build." />
-    <meta name="twitter:image" content="https://kibaos.com/og-image.png" />
+    <meta name="twitter:image" content="https://kibaos.com/og/home.png" />
     <meta name="twitter:image:alt" content="// Kiba Labs, LLC — makers of KibaOS" />
     <meta name="theme-color" content="#5e88ce" />
     <meta name="author" content="Kiba Labs, LLC" />
@@ -99,6 +99,7 @@
           <ul class="nav__list">
             <li><a class="nav__link" href="kibaos.html">KibaOS</a></li>
             <li><a class="nav__link" href="downloads.html">Downloads</a></li>
+            <li><a class="nav__link" href="hardware.html">KBook</a></li>
             <li><a class="nav__link" href="docs.html">Documentation</a></li>
             <li><a class="nav__link" href="news.html">Newsroom</a></li>
             <li><a class="nav__link" href="about.html">About us</a></li>
@@ -114,6 +115,8 @@
         <ul class="mobile-nav__list">
           <li><a class="mobile-nav__link" href="kibaos.html">KibaOS</a></li>
           <li><a class="mobile-nav__link" href="downloads.html">Downloads</a></li>
+          <li><a class="mobile-nav__link" href="hardware.html">KBook</a></li>
+          <li><a class="mobile-nav__link" href="funding.html">Funding</a></li>
           <li><a class="mobile-nav__link" href="docs.html">Documentation</a></li>
           <li><a class="mobile-nav__link" href="news.html">Newsroom</a></li>
           <li><a class="mobile-nav__link" href="about.html">About us</a></li>
@@ -131,12 +134,47 @@
         <div class="container container--wide">
           <h1 class="type-line" style="margin-top: 1.4rem;" aria-label="// Kiba Labs, LLC"><span data-typewriter-text="// Kiba Labs, LLC" aria-hidden="true">// Kiba Labs, LLC</span></h1>
           <p class="section__lede">
-            The company behind KibaOS. Free and open-source software, made calmly
-            and open to everyone.
+            Kiba Labs builds KibaOS: free, open-source desktop software designed for
+            predictable, auditable deployment in organisations of any size.
           </p>
           <p style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
             <a class="btn btn--primary" href="kibaos.html">Explore KibaOS</a>
+            <a class="btn btn--quiet" href="status.html">See Build status</a>
           </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container container--wide">
+          <div class="section__head">
+            <span class="eyebrow">No surprises</span>
+            <h2 class="section__title">What KibaOS never does.</h2>
+            <p class="section__lede">
+              Four promises that hold on every install, not just on this page.
+            </p>
+          </div>
+          <ul class="never-list">
+            <li class="never-card">
+              <h3>No account</h3>
+              <p>Boot it and use it. There is nothing to sign up for and nothing to sign into.</p>
+              <a class="inline" href="kibaos.html#install">Install guide</a>
+            </li>
+            <li class="never-card">
+              <h3>No telemetry</h3>
+              <p>No usage pings, no crash uploads. The source is public, so you can check.</p>
+              <a class="inline" href="security.html">Security notes</a>
+            </li>
+            <li class="never-card">
+              <h3>No data sale</h3>
+              <p>Nothing is collected, so there is nothing to sell — not now, not ever.</p>
+              <a class="inline" href="privacypolicy.html">Privacy policy</a>
+            </li>
+            <li class="never-card">
+              <h3>No lock-in</h3>
+              <p>GPL v3, an Arch base and standard Linux underneath. Fork it if you disagree.</p>
+              <a class="inline" href="legal.html">Legal and licenses</a>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -197,7 +235,7 @@
         <div class="container container--wide">
           <div class="section__head">
             <span class="eyebrow">How we work</span>
-            <h2 class="section__title">Small team, open doors.</h2>
+            <h2 class="section__title">Engineering-led, in the open.</h2>
           </div>
           <div class="stack">
             <article class="resource-card reveal">
@@ -217,11 +255,11 @@
               </p>
             </article>
             <article class="resource-card reveal">
-              <h2>We answer our email</h2>
+              <h2>Direct engineering contact</h2>
               <p>
-                Questions, feedback, and ideas go straight to
+                Security reports, procurement questions and integration requests go straight to
                 <a class="inline" href="mailto:corporate@kibaos.com">corporate@kibaos.com</a> —
-                read by the same people who build the product.
+                read by the engineers who build the product, not a support queue.
               </p>
             </article>
           </div>
@@ -247,7 +285,59 @@
           </ul>
           <p style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
             <a class="btn btn--primary" href="kibaos.html">Explore KibaOS</a>
+            <a class="btn btn--quiet" href="hardware.html">KBook hardware</a>
           </p>
+        </div>
+      </section>
+
+      <section class="section band--gray">
+        <div class="container container--wide">
+          <div class="section__head">
+            <span class="eyebrow">For organisations</span>
+            <h2 class="section__title">Procurement-ready computing.</h2>
+            <p class="section__lede">
+              Everything an IT team needs to evaluate, deploy and audit KibaOS before it reaches
+              a desk.
+            </p>
+          </div>
+          <div class="enterprise-grid">
+            <article class="enterprise-card">
+              <span class="enterprise-card__tag">Audit</span>
+              <h3>Verifiable builds</h3>
+              <p>
+                Every image is built by CircleCI from a public commit, with the pipeline result,
+                commit hash and published checksums all visible.
+              </p>
+              <a class="inline" href="status.html">Build and release status</a>
+            </article>
+            <article class="enterprise-card">
+              <span class="enterprise-card__tag">Lifecycle</span>
+              <h3>Predictable releases</h3>
+              <p>
+                Release history, an OTA update path and a published roadmap, so upgrades can be
+                planned instead of discovered.
+              </p>
+              <a class="inline" href="changelog.html">Release history</a>
+            </article>
+            <article class="enterprise-card">
+              <span class="enterprise-card__tag">Assurance</span>
+              <h3>Security and privacy review</h3>
+              <p>
+                No telemetry, no accounts and no data sale, documented in a policy your legal and
+                security teams can sign off on.
+              </p>
+              <a class="inline" href="security.html">Security overview</a>
+            </article>
+            <article class="enterprise-card">
+              <span class="enterprise-card__tag">Support</span>
+              <h3>Deployment questions</h3>
+              <p>
+                Licensing, packaging, imaging and rollout questions go to the engineers directly,
+                with written answers you can attach to a procurement file.
+              </p>
+              <a class="inline" href="contact.html">Contact Kiba Labs</a>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -257,7 +347,7 @@
             <span class="eyebrow">The people</span>
             <h2 class="section__title">Meet the team behind it.</h2>
             <p class="section__lede">
-              A four-person team spanning research, design, quality, and open-source development.
+              A team spanning research, design, quality, engineering and open-source development.
             </p>
           </div>
           <p style="display: flex; flex-wrap: wrap; gap: 0.75rem;">

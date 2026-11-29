@@ -11,14 +11,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KibaOS" />
     <meta property="og:url" content="https://kibaos.com/status.html" />
-    <meta property="og:image" content="https://kibaos.com/og-image.png" />
+    <meta property="og:image" content="https://kibaos.com/og/status.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="KibaOS build status — live CI/CD results for KibaOS" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Build status — KibaOS" />
     <meta name="twitter:description" content="Live CI/CD status for KibaOS builds, read from CircleCI and GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request." />
-    <meta name="twitter:image" content="https://kibaos.com/og-image.png" />
+    <meta name="twitter:image" content="https://kibaos.com/og/status.png" />
     <meta name="twitter:image:alt" content="KibaOS build status — live CI/CD results for KibaOS" />
     <meta name="theme-color" content="#5e88ce" />
     <meta name="author" content="Kiba Labs, LLC" />
@@ -43,6 +43,8 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="alternate" type="application/atom+xml" title="KibaOS updates" href="feed.xml" />
+    <link rel="alternate" type="application/json" title="KibaOS build status (JSON)" href="status.json" />
+    <link rel="alternate" type="application/atom+xml" title="KibaOS build incidents" href="status.xml" />
     <link rel="stylesheet" href="style.css" />
     <script>document.documentElement.classList.add('js');</script>
     <script src="main.js" defer></script>
@@ -70,6 +72,7 @@
           <ul class="nav__list">
             <li><a class="nav__link" href="kibaos.html">KibaOS</a></li>
             <li><a class="nav__link" href="downloads.html">Downloads</a></li>
+            <li><a class="nav__link" href="hardware.html">KBook</a></li>
             <li><a class="nav__link" href="docs.html">Documentation</a></li>
             <li><a class="nav__link" href="news.html">Newsroom</a></li>
             <li><a class="nav__link" href="about.html">About us</a></li>
@@ -85,6 +88,8 @@
         <ul class="mobile-nav__list">
           <li><a class="mobile-nav__link" href="kibaos.html">KibaOS</a></li>
           <li><a class="mobile-nav__link" href="downloads.html">Downloads</a></li>
+          <li><a class="mobile-nav__link" href="hardware.html">KBook</a></li>
+          <li><a class="mobile-nav__link" href="funding.html">Funding</a></li>
           <li><a class="mobile-nav__link" href="docs.html">Documentation</a></li>
           <li><a class="mobile-nav__link" href="news.html">Newsroom</a></li>
           <li><a class="mobile-nav__link" href="about.html">About us</a></li>
@@ -116,6 +121,7 @@
           <p class="status-meta">
             <span class="status-pill" data-status-overall>Checking build status…</span>
             <span data-status-updated>Reading status.json…</span>
+            <span data-refresh-health>Checking the refresh job…</span>
           </p>
           <noscript>
             <p class="status-note">
@@ -131,7 +137,7 @@
 
       <section class="section" style="padding-top: clamp(1.5rem, 4vw, 3rem);">
         <div class="container container--wide">
-          <div class="status-summary">
+          <div class="status-summary" aria-live="polite">
             <div class="status-summary__head">
               <span class="status-summary__dot" data-status-dot aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5" /></svg>
@@ -162,6 +168,22 @@
         </div>
       </section>
 
+      <section class="section section--tight">
+        <div class="container container--wide">
+          <div class="section__head">
+            <span class="eyebrow">Running now</span>
+            <h2 class="section__title">Jobs in progress.</h2>
+            <p class="section__lede">
+              Whatever CircleCI or GitHub Actions is building at this moment, with how long it has
+              been running.
+            </p>
+          </div>
+          <ul class="run-list" id="running-list" aria-live="polite">
+            <li class="run-list__empty">Checking for running jobs…</li>
+          </ul>
+        </div>
+      </section>
+
       <section class="section" style="padding-top: 0;">
         <div class="container container--wide">
           <div class="section__head">
@@ -169,6 +191,10 @@
             <h2 class="section__title">Every workflow that builds Kiba Labs software.</h2>
             <p class="section__lede">One card per workflow, with its newest run, read from the APIs.</p>
           </div>
+          <p class="status-badge-row">
+            <img src="status-badge.svg" alt="KibaOS build status badge" height="28" />
+            <span class="status-note">Embeddable badge from <a href="status-badge.svg">status-badge.svg</a>, rewritten only when the state changes.</span>
+          </p>
           <div class="status-grid" id="pipeline-grid">
             <article class="status-card status-card--placeholder">
               <p>Build data is loading…</p>
@@ -178,6 +204,51 @@
           <p style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
             <a class="btn btn--quiet" href="https://app.circleci.com/pipelines/github/KibaLabsLLC/KibaOS" target="_blank" rel="noopener noreferrer">CircleCI pipelines</a>
             <a class="btn btn--quiet" href="https://github.com/KibaLabsLLC" target="_blank" rel="noopener noreferrer">GitHub Actions runs</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section band--gray">
+        <div class="container container--wide">
+          <div class="section__head">
+            <span class="eyebrow">CI health</span>
+            <h2 class="section__title">Flaky and drifting.</h2>
+            <p class="section__lede">
+              Pass/fail alone hides two problems a young distro hits often: pipelines that
+              alternate, and builds that keep getting slower.
+            </p>
+          </div>
+          <div class="health-grid" id="health-grid">
+            <article class="health-card">
+              <h3 class="health-card__title">Flaky workflows</h3>
+              <p class="health-card__intro">Reading recent results…</p>
+            </article>
+            <article class="health-card">
+              <h3 class="health-card__title">Build-time drift</h3>
+              <p class="health-card__intro">Reading recent durations…</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container container--wide">
+          <div class="section__head">
+            <span class="eyebrow">Provenance</span>
+            <h2 class="section__title">From commit to download.</h2>
+            <p class="section__lede">
+              A published image should be traceable to the build and commit that produced it.
+              These two cards are the chain, both read from the same snapshot.
+            </p>
+          </div>
+          <div class="ship-grid" id="ship-grid">
+            <article class="ship-card">
+              <h3 class="ship-card__title">Newest green image build</h3>
+              <p class="ship-card__intro">Reading the latest image build…</p>
+            </article>
+          </div>
+          <p class="status-note" data-ship-verdict data-tone="info">
+            Comparing the published image with the newest green build…
           </p>
         </div>
       </section>
@@ -214,6 +285,14 @@
             <code>.github/workflows/status.yml</code>. It rewrites
             <a href="status.json">status.json</a> only when the results actually change, so no
             bot commit lands on <code>main</code> just because a check ran.
+            Opening or reloading this page re-reads that file at most once every 25 minutes per
+            browser — a read-only <code>GET</code>, never a trigger — and reuses the last copy in
+            between.
+            The same snapshot is served as
+            <a href="status.json">status.json</a> (<code>overall</code>, <code>stats</code>,
+            <code>running</code>, <code>health</code>, <code>release</code>,
+            <code>shipping</code>, <code>pipelines</code>, <code>runs</code>,
+            <code>incidents</code>).
             A failed run blocks the pull request, not the download: published images are never
             replaced by an unfinished build.
           </p>
@@ -277,6 +356,11 @@ Website / Deploy Jekyll with GitHub Pages</code></pre>
                 If you package KibaOS or build KibaDE, you can show the current state of the
                 default branch next to your own project.
               </p>
+              <pre class="code-block"><code>[![KibaOS build](https://kibaos.com/status-badge.svg)](https://kibaos.com/status.html)</code></pre>
+              <p>
+                That badge comes from this site and is rewritten only when the state changes, so it
+                needs no third-party badge service. The CircleCI badge still works if you prefer it:
+              </p>
               <pre class="code-block"><code>[![KibaOS build](https://circleci.com/gh/KibaLabsLLC/KibaOS.svg?style=shield)](https://kibaos.com/status.html)</code></pre>
               <p>
                 The badge reflects the default branch only. A red badge on your project with a
@@ -308,6 +392,11 @@ Website / Deploy Jekyll with GitHub Pages</code></pre>
             </li>
           </ol>
           <p class="status-note" data-status-sources>Loading sources…</p>
+          <p class="status-note">
+            Subscribe to failures and recoveries as
+            <a href="status.xml">an Atom feed</a> — one entry per incident, with the run that
+            fixed it.
+          </p>
         </div>
       </section>
 
@@ -357,6 +446,8 @@ Website / Deploy Jekyll with GitHub Pages</code></pre>
           <div>
             <h2 class="footer__heading">Product</h2>
             <ul class="footer__list">
+              <li><a class="footer__link" href="hardware.html">KBook hardware</a></li>
+              <li><a class="footer__link" href="funding.html">Funding</a></li>
               <li><a class="footer__link" href="technical.html">Technical details</a></li>
               <li><a class="footer__link" href="changelog.html">Changelog</a></li>
               <li><a class="footer__link" href="roadmap.html">Roadmap</a></li>

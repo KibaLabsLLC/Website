@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KBook — a KibaOS laptop (funding stage) — KibaOS</title>
+    <meta name="description" content="KBook is a 15.6-inch silver laptop designed by Kiba Labs to ship KibaOS preinstalled. It is in the funding stage: target specifications, no sales, and a public plan for tooling and a pilot batch." />
+    <link rel="canonical" href="https://kibaos.com/hardware.html" />
+    <meta property="og:title" content="KBook — a KibaOS laptop (funding stage)" />
+    <meta property="og:description" content="A 15.6-inch silver laptop designed by Kiba Labs to ship KibaOS preinstalled. Funding stage: target specifications, a funded prototype plan, and no sales yet." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KibaOS" />
+    <meta property="og:url" content="https://kibaos.com/hardware.html" />
+    <meta property="og:image" content="https://kibaos.com/og/hardware.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KBook — the KibaOS laptop, funding stage" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KBook — a KibaOS laptop (funding stage)" />
+    <meta name="twitter:description" content="A 15.6-inch silver laptop designed by Kiba Labs to ship KibaOS preinstalled. Funding stage: target specifications, a funded prototype plan, and no sales yet." />
+    <meta name="twitter:image" content="https://kibaos.com/og/hardware.png" />
+    <meta name="twitter:image:alt" content="KBook — the KibaOS laptop, funding stage" />
+    <meta name="theme-color" content="#5e88ce" />
+    <meta name="author" content="Kiba Labs, LLC" />
+    <meta name="copyright" content="© 2026 Kiba Labs, LLC" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "Organization", "@id": "https://kibaos.com/#kiba-labs" },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kibaos.com/"},
+            {"@type": "ListItem", "position": 2, "name": "KBook hardware"}
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="alternate" type="application/atom+xml" title="KibaOS updates" href="feed.xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="main.js" defer></script>
+    <script src="hardware.js" defer></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="kiba-mark" viewBox="205 262 190 160">
+        <g fill="#5e88ce" stroke="#5e88ce" stroke-width="14" stroke-linejoin="round">
+          <path d="M221 404 L273 275 H379 L299 404 Z" />
+          <path d="M329 407 L352 366 L381 407 Z" />
+        </g>
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="header">
+      <div class="container container--wide header__inner">
+        <a class="brand" href="index.html" aria-label="KibaOS home">
+          <svg class="brand__mark" viewBox="0 0 190 160" aria-hidden="true" focusable="false"><use href="#kiba-mark" /></svg>
+          <span class="brand__name">KibaOS</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="kibaos.html">KibaOS</a></li>
+            <li><a class="nav__link" href="downloads.html">Downloads</a></li>
+            <li><a class="nav__link" href="hardware.html" aria-current="page">KBook</a></li>
+            <li><a class="nav__link" href="docs.html">Documentation</a></li>
+            <li><a class="nav__link" href="news.html">Newsroom</a></li>
+            <li><a class="nav__link" href="about.html">About us</a></li>
+            <li><a class="btn btn--primary btn--sm" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">Download</a></li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobile-nav" data-nav-drawer data-open="false">
+        <ul class="mobile-nav__list">
+          <li><a class="mobile-nav__link" href="kibaos.html">KibaOS</a></li>
+          <li><a class="mobile-nav__link" href="downloads.html">Downloads</a></li>
+          <li><a class="mobile-nav__link" href="hardware.html" aria-current="page">KBook</a></li>
+          <li><a class="mobile-nav__link" href="funding.html">Funding</a></li>
+          <li><a class="mobile-nav__link" href="docs.html">Documentation</a></li>
+          <li><a class="mobile-nav__link" href="news.html">Newsroom</a></li>
+          <li><a class="mobile-nav__link" href="about.html">About us</a></li>
+          <li><a class="mobile-nav__link" href="team.html">Team</a></li>
+          <li><a class="mobile-nav__link" href="kibaos.html#faq">Questions</a></li>
+          <li><a class="mobile-nav__link" href="contact.html">Contact</a></li>
+          <li><a class="mobile-nav__link" href="directory.html">Site directory</a></li>
+          <li><a class="mobile-nav__link" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">Download</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">KBook hardware</span></li>
+        </ol>
+      </nav>
+
+      <section class="page-hero">
+        <div class="container container--wide">
+          <span class="eyebrow">Hardware · Funding stage</span>
+          <h1 class="section__title">KBook.</h1>
+          <p class="section__lede">
+            A 15.6-inch laptop built to run KibaOS as shipped, not as an afterthought.
+            It is in the funding stage: the specification is public, the tooling is not paid for
+            yet, and nothing is for sale.
+          </p>
+          <p class="button-row">
+            <a class="btn btn--primary" href="https://github.com/sponsors/KibaLabsLLC" target="_blank" rel="noopener noreferrer">Fund the KBook</a>
+            <a class="btn btn--quiet" href="funding.html">How funding works</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container container--wide">
+          <div class="laptop-stage" data-laptop-stage>
+            <div class="laptop" data-laptop tabindex="0" role="group"
+                 aria-label="Interactive KBook render. Drag, or use the left and right arrow keys, to rotate the laptop."
+                 aria-describedby="laptop-help">
+              <div class="laptop__lid" aria-hidden="true">
+                <div class="laptop__face laptop__face--front">
+                  <div class="laptop__bezel">
+                    <div class="laptop__camera"></div>
+                    <div class="laptop__screen">
+                      <div class="screen-desktop">
+                        <div class="screen-menubar"><span></span><span></span><span></span><span class="screen-menubar__end"></span></div>
+                        <div class="screen-sheen"></div>
+                        <p class="screen-word">KibaOS</p>
+                        <div class="screen-dock"><span></span><span></span><span></span><span></span><span></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="laptop__face laptop__face--back">
+                  <svg class="laptop__logo" viewBox="0 0 190 160" aria-hidden="true" focusable="false"><use href="#kiba-mark" /></svg>
+                  <span class="laptop__lockup">KibaOS</span>
+                </div>
+              </div>
+              <div class="laptop__hinge" aria-hidden="true"></div>
+              <div class="laptop__base" aria-hidden="true">
+                <div class="laptop__contact" aria-hidden="true"></div>
+                <div class="laptop__deck">
+                  <div class="laptop__keyboard"></div>
+                  <div class="laptop__trackpad"></div>
+                </div>
+                <div class="laptop__slab laptop__slab--front"></div>
+                <div class="laptop__slab laptop__slab--left"></div>
+                <div class="laptop__slab laptop__slab--right"></div>
+              </div>
+            </div>
+          </div>
+          <p class="laptop-help" id="laptop-help">
+            <span>Silver aluminium, 15.6-inch display, Kiba Labs mark on the cover.</span>
+            <span>Drag to rotate, or focus the render and use ← →.</span>
+            <button type="button" class="btn btn--quiet btn--sm" data-laptop-reset>Reset view</button>
+          </p>
+        </div>
+      </section>
+      <section class="section band--gray">
+        <div class="container container--wide">
+          <div class="section__head">
+            <span class="eyebrow">Target specification</span>
+            <h2 class="section__title">What the KBook is meant to be.</h2>
+            <p class="section__lede">
+              These are engineering targets for the first pilot batch, not a product listing.
+              They are deliberately modest: commodity parts that are in volume supply, so a pilot
+              batch is achievable rather than aspirational. Parts can change before anything is
+              manufactured.
+            </p>
+          </div>
+          <ul class="spec-grid">
+            <li class="spec-card"><span class="spec-card__label">Display</span><span class="spec-card__value">15.6" IPS, 1920 × 1080, matte, 60 Hz</span></li>
+            <li class="spec-card"><span class="spec-card__label">Processor</span><span class="spec-card__value">Low-power x86, Intel N-series or Ryzen 3 class, 6–15 W</span></li>
+            <li class="spec-card"><span class="spec-card__label">Memory</span><span class="spec-card__value">8 GB LPDDR4x</span></li>
+            <li class="spec-card"><span class="spec-card__label">Storage</span><span class="spec-card__value">128 GB M.2 SSD, socketed</span></li>
+            <li class="spec-card"><span class="spec-card__label">Cover</span><span class="spec-card__value">Silver aluminium, Kiba Labs mark on the lid</span></li>
+            <li class="spec-card"><span class="spec-card__label">Operating system</span><span class="spec-card__value">KibaOS, preinstalled and signed</span></li>
+            <li class="spec-card"><span class="spec-card__label">Ports</span><span class="spec-card__value">2 × USB-C, 1 × USB-A, microSD, 3.5 mm</span></li>
+            <li class="spec-card"><span class="spec-card__label">Wireless</span><span class="spec-card__value">Wi-Fi 6, Bluetooth 5.0</span></li>
+            <li class="spec-card"><span class="spec-card__label">Power</span><span class="spec-card__value">45 Wh battery, 45 W USB-C charging</span></li>
+            <li class="spec-card"><span class="spec-card__label">Keyboard</span><span class="spec-card__value">Full-size, 1.4 mm travel</span></li>
+            <li class="spec-card"><span class="spec-card__label">Repairability</span><span class="spec-card__value">Serviceable SSD and battery, published parts list</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container container--wide">
+          <div class="section__head">
+            <span class="eyebrow">Why hardware</span>
+            <h2 class="section__title">One reference machine, fully supported.</h2>
+          </div>
+          <div class="enterprise-grid">
+            <article class="enterprise-card">
+              <span class="enterprise-card__tag">Firmware</span>
+              <h3>Control of the boot chain</h3>
+              <p>
+                A KibaOS machine can ship with a known-good firmware and boot configuration, so
+                updates are tested against one target instead of guesswork across hundreds of
+                whitebox models.
+              </p>
+            </article>
+            <article class="enterprise-card">
+              <span class="enterprise-card__tag">Support</span>
+              <h3>A device we can stand behind</h3>
+              <p>
+                When the hardware and the operating system come from the same team, a support case
+                has one owner. No driver hand-offs between vendors.
+              </p>
+            </article>
+            <article class="enterprise-card">
+              <span class="enterprise-card__tag">Longevity</span>
+              <h3>Built to be kept</h3>
+              <p>
+                Serviceable storage and battery, a published parts list and a supported update path
+                are part of the design brief, not an afterthought.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band--gray">
+        <div class="container container--wide">
+          <div class="section__head">
+            <span class="eyebrow">Funding stage</span>
+            <h2 class="section__title">How the KBook gets built.</h2>
+            <p class="section__lede">
+              Sponsorship pays for engineering work in a fixed order. Each stage has to finish
+              before the next one starts, and each one is reported in the newsroom.
+            </p>
+          </div>
+          <ol class="stage-list">
+            <li class="stage-step" data-state="current">
+              <span class="stage-step__num">01</span>
+              <h3>Concept and specification</h3>
+              <p>Reference design, thermal envelope and part selection. Where we are now.</p>
+            </li>
+            <li class="stage-step">
+              <span class="stage-step__num">02</span>
+              <h3>Engineering prototype</h3>
+              <p>Two working units, firmware signed, KibaOS image validated on the target board.</p>
+            </li>
+            <li class="stage-step">
+              <span class="stage-step__num">03</span>
+              <h3>Pilot batch</h3>
+              <p>A small run for testing and certification, including regulatory and safety marking.</p>
+            </li>
+            <li class="stage-step">
+              <span class="stage-step__num">04</span>
+              <h3>Production decision</h3>
+              <p>Only if the pilot batch passes. If it does not, the funding page says so.</p>
+            </li>
+          </ol>
+          <p class="status-note">
+            Nothing on this page is an offer for sale. No deposits are taken, and GitHub Sponsors
+            payments support development work rather than pre-orders.
+          </p>
+        </div>
+      </section>
+
+      <section class="section cta">
+        <div class="container container--wide">
+          <div class="cta__panel">
+            <span class="eyebrow">Funding stage</span>
+            <h2 class="cta__title">Help fund the first KBook.</h2>
+            <p class="cta__lede">
+              Sponsorship goes to tooling, prototypes and certification. Every stage is reported
+              publicly, including the ones that do not work out.
+            </p>
+            <p class="button-row">
+              <a class="btn btn--primary" href="https://github.com/sponsors/KibaLabsLLC" target="_blank" rel="noopener noreferrer">Fund on GitHub Sponsors</a>
+              <a class="btn btn--quiet" href="funding.html">Read the funding page</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container container--wide">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="brand" href="index.html" aria-label="KibaOS home">
+              <svg class="brand__mark" viewBox="0 0 190 160" aria-hidden="true" focusable="false"><use href="#kiba-mark" /></svg>
+              <span class="brand__name">KibaOS</span>
+            </a>
+            <p>Made by Kiba Labs, LLC. Free and open to everyone.</p>
+            <p style="margin-top: 0.75rem;"><a class="feed-note" href="feed.xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Site updates feed (Atom)</a></p>
+          </div>
+          <div>
+            <h2 class="footer__heading">Get started</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="kibaos.html">KibaOS</a></li>
+              <li><a class="footer__link" href="downloads.html">Downloads</a></li>
+              <li><a class="footer__link" href="kibaos.html#install">Install guide</a></li>
+              <li><a class="footer__link" href="docs.html">Documentation</a></li>
+              <li><a class="footer__link" href="kibaos.html#faq">FAQ</a></li>
+              <li><a class="footer__link" href="compatibility.html">Compatibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__heading">Product</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="hardware.html">KBook hardware</a></li>
+              <li><a class="footer__link" href="funding.html">Funding</a></li>
+              <li><a class="footer__link" href="technical.html">Technical details</a></li>
+              <li><a class="footer__link" href="changelog.html">Changelog</a></li>
+              <li><a class="footer__link" href="roadmap.html">Roadmap</a></li>
+              <li><a class="footer__link" href="security.html">Security</a></li>
+              <li><a class="footer__link" href="status.html">Build status</a></li>
+              <li><a class="footer__link" href="accessibility.html">Accessibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__heading">Project</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="about.html">About us</a></li>
+              <li><a class="footer__link" href="team.html">Team</a></li>
+              <li><a class="footer__link" href="directory.html">Site directory</a></li>
+              <li><a class="footer__link" href="news.html">Newsroom</a></li>
+              <li><a class="footer__link" href="contact.html">Contact</a></li>
+              <li><a class="footer__link" href="https://github.com/KibaLabsLLC/KibaOS" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a class="footer__link" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">SourceForge</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <ul class="footer__legal-links" style="grid-column: 1 / -1;">
+            <li><a href="legal.html">Legal &amp; licenses</a></li>
+            <li><a href="privacypolicy.html">Privacy</a></li>
+            <li><a href="mtos.html">Mobile terms</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+          <p>&copy; 2026 Kiba Labs, LLC. KibaOS is free and open-source software.</p>
+          <p>Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. All other marks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

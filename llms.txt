@@ -47,7 +47,11 @@ Key facts:
 
 ## Non-HTML
 
-- [status.json](https://kibaos.com/status.json): generated build status data from CircleCI and GitHub Actions
+- [KBook hardware](https://kibaos.com/hardware.html): the funding-stage 15.6-inch KibaOS laptop, target specification and funded stages
+- [Funding](https://kibaos.com/funding.html): GitHub Sponsors, what sponsorship pays for and what it will not claim
+- [status.json](https://kibaos.com/status.json): generated build status data from CircleCI and GitHub Actions — overall state, stats, running jobs, CI health, release and shipping provenance, pipelines, recent runs, incidents
+- [status.xml](https://kibaos.com/status.xml): Atom feed of build failures and recoveries, one entry per incident
+- [status-badge.svg](https://kibaos.com/status-badge.svg): embeddable build status badge, rewritten only when the state changes
 - [llms-full.txt](https://kibaos.com/llms-full.txt): expanded plain-text documentation of everything above
 - [feed.xml](https://kibaos.com/feed.xml): Atom feed of site updates
 - [humans.txt](https://kibaos.com/humans.txt): the humans.txt file
