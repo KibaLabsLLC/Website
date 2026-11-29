@@ -33,6 +33,57 @@
   "running": [
     {
       "provider": "github",
+      "repo": "KibaLabsLLC/Website",
+      "repo_name": "Website",
+      "workflow": "Build discovery files",
+      "build": "#12",
+      "branch": "main",
+      "commit": "726acd1",
+      "message": "Restore the KBook and funding footer links on the home page",
+      "status": "running",
+      "started_at": "2026-11-29T17:37:03Z",
+      "finished_at": null,
+      "duration_s": null,
+      "url": "https://github.com/KibaLabsLLC/Website/actions/runs/46290598766",
+      "is_default_branch": true,
+      "status_raw": "in_progress"
+    },
+    {
+      "provider": "github",
+      "repo": "KibaLabsLLC/Website",
+      "repo_name": "Website",
+      "workflow": "Deploy Jekyll with GitHub Pages dependencies preinstalled",
+      "build": "#109",
+      "branch": "main",
+      "commit": "726acd1",
+      "message": "Restore the KBook and funding footer links on the home page",
+      "status": "running",
+      "started_at": "2026-11-29T17:37:02Z",
+      "finished_at": null,
+      "duration_s": null,
+      "url": "https://github.com/KibaLabsLLC/Website/actions/runs/46290597730",
+      "is_default_branch": true,
+      "status_raw": "in_progress"
+    },
+    {
+      "provider": "github",
+      "repo": "KibaLabsLLC/Website",
+      "repo_name": "Website",
+      "workflow": "Update build status",
+      "build": "#8",
+      "branch": "main",
+      "commit": "726acd1",
+      "message": "Restore the KBook and funding footer links on the home page",
+      "status": "running",
+      "started_at": "2026-11-29T17:37:02Z",
+      "finished_at": null,
+      "duration_s": null,
+      "url": "https://github.com/KibaLabsLLC/Website/actions/runs/46290597629",
+      "is_default_branch": true,
+      "status_raw": "in_progress"
+    },
+    {
+      "provider": "github",
       "repo": "KibaLabsLLC/KibaOS",
       "repo_name": "KibaOS",
       "workflow": "Build KibaOS",
@@ -110,7 +161,7 @@
       "duration_s": 7,
       "url": "https://github.com/KibaLabsLLC/Website/actions/runs/46290598766",
       "is_default_branch": true,
-      "status_raw": "success"
+      "status_raw": "in_progress"
     },
     {
       "provider": "github",
@@ -127,7 +178,24 @@
       "duration_s": 33,
       "url": "https://github.com/KibaLabsLLC/Website/actions/runs/46290597730",
       "is_default_branch": true,
-      "status_raw": "success"
+      "status_raw": "in_progress"
+    },
+    {
+      "provider": "github",
+      "repo": "KibaLabsLLC/KibaOS",
+      "repo_name": "KibaOS",
+      "workflow": "Build KibaOS",
+      "build": "#649",
+      "branch": "main",
+      "commit": "3102ba6",
+      "message": "feat(ci): compact reports for the include and GN repairs",
+      "status": "running",
+      "started_at": "2026-11-29T17:25:37Z",
+      "finished_at": null,
+      "duration_s": null,
+      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/46289523817",
+      "is_default_branch": true,
+      "status_raw": "in_progress"
     },
     {
       "provider": "github",
