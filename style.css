@@ -750,54 +750,6 @@ a.ship-card__value { color: var(--md-primary); font-weight: 600; }
 .release-line a, .release-note a { color: var(--md-primary); font-weight: 600; }
 
 /* =========================================================================
-   Material 3 dark scheme (system preference, no toggle to maintain)
-   ========================================================================= */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --md-primary: #aec6ff;
-    --md-on-primary: #0a2a5e;
-    --md-primary-container: #23406f;
-    --md-on-primary-container: #dbe4fb;
-    --md-secondary: #c3cbe0;
-    --md-on-secondary: #1c2536;
-    --md-secondary-container: #33405a;
-    --md-on-secondary-container: #dde3ee;
-    --md-tertiary: #a8d5b8;
-    --md-on-tertiary: #0e2718;
-    --md-tertiary-container: #2a4a37;
-    --md-on-tertiary-container: #cfe9da;
-    --md-error: #ffb4ab;
-    --md-on-error: #690005;
-    --md-error-container: #5c1a1a;
-    --md-on-error-container: #ffdad6;
-    --md-surface: #0e1116;
-    --md-surface-dim: #0a0e13;
-    --md-surface-container-lowest: #121820;
-    --md-surface-container-low: #151b24;
-    --md-surface-container: #19202a;
-    --md-surface-container-high: #1f2732;
-    --md-surface-container-highest: #252e3a;
-    --md-on-surface: #e2e6ee;
-    --md-on-surface-variant: #b9c3d2;
-    --md-outline: #8a95a6;
-    --md-outline-variant: #3c4655;
-    --md-inverse-surface: #e2e6ee;
-    --md-inverse-on-surface: #1a2029;
-    --faint: #9aa6b8;
-    --tint: var(--md-surface-container-low);
-    --tint-2: var(--md-primary-container);
-    --tint-3: #2a3a58;
-    --blue-deep: #c9d8fb;
-    --sky: #4a6da8;
-  }
-  .stage, .oobe, .cta__panel { background: var(--md-surface-container-high); }
-  .hero__banner { box-shadow: none; }
-  .team-card__avatar { filter: saturate(0.85); }
-  .status-summary__dot { background: var(--md-surface-container-highest); }
-}
-
-/* =========================================================================
    Enterprise and hardware layout
    ========================================================================= */
 
