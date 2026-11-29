@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Build status — KibaOS</title>
-    <meta name="description" content="Live CI/CD status for KibaOS builds, read from CircleCI and GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request." />
+    <meta name="description" content="Live CI/CD status for KibaOS builds, read from GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request." />
     <link rel="canonical" href="https://kibaos.com/status.html" />
     <meta property="og:title" content="Build status — KibaOS" />
-    <meta property="og:description" content="Live CI/CD status for KibaOS builds, read from CircleCI and GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request." />
+    <meta property="og:description" content="Live CI/CD status for KibaOS builds, read from GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KibaOS" />
     <meta property="og:url" content="https://kibaos.com/status.html" />
@@ -17,7 +17,7 @@
     <meta property="og:image:alt" content="KibaOS build status — live CI/CD results for KibaOS" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Build status — KibaOS" />
-    <meta name="twitter:description" content="Live CI/CD status for KibaOS builds, read from CircleCI and GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request." />
+    <meta name="twitter:description" content="Live CI/CD status for KibaOS builds, read from GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request." />
     <meta name="twitter:image" content="https://kibaos.com/og-image.png" />
     <meta name="twitter:image:alt" content="KibaOS build status — live CI/CD results for KibaOS" />
     <meta name="theme-color" content="#5e88ce" />
@@ -110,8 +110,9 @@
           <span class="eyebrow">CI/CD</span>
           <h1 class="type-line" aria-label="// Build status"><span data-typewriter-text="// Build status" aria-hidden="true">// Build status</span></h1>
           <p class="section__lede">
-            Live results from every pipeline that builds Kiba Labs software: CircleCI builds the
-            KibaOS image, GitHub Actions builds KibaDE, Lumen and this website.
+            Live results from every GitHub Actions workflow that builds Kiba Labs software:
+            <code>build.yml</code> builds the KibaOS image, other workflows build KibaDE, Lumen and
+            this website.
           </p>
           <p class="status-meta">
             <span class="status-pill" data-status-overall>Checking build status…</span>
@@ -121,8 +122,6 @@
             <p class="status-note">
               This page renders live results from <code>status.json</code> with JavaScript.
               Without it, open
-              <a href="https://app.circleci.com/pipelines/github/KibaLabsLLC/KibaOS" target="_blank" rel="noopener noreferrer">CircleCI</a>
-              or
               <a href="https://github.com/KibaLabsLLC" target="_blank" rel="noopener noreferrer">GitHub Actions</a>.
             </p>
           </noscript>
@@ -137,8 +136,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5" /></svg>
               </span>
               <div>
-                <h2 class="status-summary__title" data-status-summary-title>Checking pipelines…</h2>
-                <p class="status-summary__lede" data-status-summary-lede>Live data is loading from CircleCI and GitHub Actions.</p>
+                <h2 class="status-summary__title" data-status-summary-title>Checking workflows…</h2>
+                <p class="status-summary__lede" data-status-summary-lede>Live data is loading from GitHub Actions.</p>
               </div>
             </div>
             <ul class="status-stats" data-status-stats>
@@ -172,11 +171,10 @@
           <div class="status-grid" id="pipeline-grid">
             <article class="status-card status-card--placeholder">
               <p>Build data is loading…</p>
-              <p class="status-card__hint">If nothing appears, open CircleCI or GitHub Actions for the current state.</p>
+              <p class="status-card__hint">If nothing appears, open GitHub Actions for the current state.</p>
             </article>
           </div>
           <p style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-            <a class="btn btn--quiet" href="https://app.circleci.com/pipelines/github/KibaLabsLLC/KibaOS" target="_blank" rel="noopener noreferrer">CircleCI pipelines</a>
             <a class="btn btn--quiet" href="https://github.com/KibaLabsLLC" target="_blank" rel="noopener noreferrer">GitHub Actions runs</a>
           </p>
         </div>
@@ -187,11 +185,11 @@
           <div class="section__head">
             <span class="eyebrow">Recent runs</span>
             <h2 class="section__title">The latest runs.</h2>
-            <p class="section__lede">CircleCI workflows and GitHub Actions runs, newest first.</p>
+            <p class="section__lede">GitHub Actions runs, newest first.</p>
           </div>
           <div class="build-table-wrap">
             <table class="build-table">
-              <caption class="sr-only">The most recent Kiba Labs workflow runs from CircleCI and GitHub Actions, newest first.</caption>
+              <caption class="sr-only">The most recent Kiba Labs workflow runs from GitHub Actions, newest first.</caption>
               <thead>
                 <tr>
                   <th scope="col">Workflow</th>
@@ -210,7 +208,7 @@
             </table>
           </div>
           <p class="status-note">
-            Checked every 15 minutes from the CircleCI and GitHub APIs by
+            Checked every 15 minutes from the GitHub Actions API by
             <code>.github/workflows/status.yml</code>. It rewrites
             <a href="status.json">status.json</a> only when the results actually change, so no
             bot commit lands on <code>main</code> just because a check ran.
@@ -233,28 +231,26 @@
             <article class="resource-card">
               <h2>Commit status updates</h2>
               <p>
-                One status per job, written back to your version control system. Job statuses use
-                the form <code>ci/circleci: &lt;job_name&gt;</code>, so a failing compile is visible
-                on the commit itself — not just at the end of the pipeline.
+                Every job reports its own result to the commit, so a failing compile is visible
+                on the commit itself — not just at the end of the workflow.
               </p>
-              <pre class="code-block"><code>ci/circleci: build_kibaos
-ci/circleci: package-kibade
-ci/circleci: sign-and-publish</code></pre>
+              <pre class="code-block"><code>build / compile
+build / package
+build / publish</code></pre>
               <p>
-                Approval and no-op jobs carry their workflow name as well, for example
-                <code>ci/circleci: release/sign-and-publish</code>.
+                Status names use the form <code>&lt;workflow&gt; / &lt;job&gt;</code>, so the same
+                job name in another workflow never overwrites a result.
               </p>
             </article>
 
             <article class="resource-card">
               <h2>GitHub Checks</h2>
               <p>
-                Workflow-level results appear in the <strong>Checks</strong> tab of a pull request,
-                one check per workflow. Re-run a workflow from there, or open it in CircleCI for
-                the job-by-job view.
+                Workflow-level results also appear in the <strong>Checks</strong> tab of a pull
+                request, one check per workflow. Re-run a workflow from there for the job-by-job
+                view.
               </p>
-              <pre class="code-block"><code>KibaOS / build_kibaos
-KibaOS / Converge GN evaluation
+              <pre class="code-block"><code>KibaOS / build
 Website / Deploy Jekyll with GitHub Pages</code></pre>
               <p>
                 Checks and commit statuses can both be on at once: the Checks tab shows the
@@ -277,7 +273,7 @@ Website / Deploy Jekyll with GitHub Pages</code></pre>
                 If you package KibaOS or build KibaDE, you can show the current state of the
                 default branch next to your own project.
               </p>
-              <pre class="code-block"><code>[![KibaOS build](https://circleci.com/gh/KibaLabsLLC/KibaOS.svg?style=shield)](https://kibaos.com/status.html)</code></pre>
+              <pre class="code-block"><code>[![KibaOS build](https://github.com/KibaLabsLLC/KibaOS/actions/workflows/build.yml/badge.svg)](https://kibaos.com/status.html)</code></pre>
               <p>
                 The badge reflects the default branch only. A red badge on your project with a
                 green one here usually means a stale fork.
@@ -286,8 +282,8 @@ Website / Deploy Jekyll with GitHub Pages</code></pre>
           </div>
           <p class="status-note">
             Naming and behaviour follow
-            <a class="inline" href="https://circleci.com/docs/guides/integration/status-updates/" target="_blank" rel="noopener noreferrer">CircleCI's status updates documentation</a>,
-            including the <code>ci/circleci:</code> prefix and workflow-level Checks.
+            <a class="inline" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks" target="_blank" rel="noopener noreferrer">GitHub's status checks documentation</a>,
+            including the <code>&lt;workflow&gt; / &lt;job&gt;</code> naming and workflow-level Checks.
           </p>
         </div>
       </section>
@@ -319,9 +315,10 @@ Website / Deploy Jekyll with GitHub Pages</code></pre>
             <span class="eyebrow">Need a hand?</span>
             <h2 class="cta__title">A status that never finishes?</h2>
             <p class="cta__lede">
-              Check the branch protection rules first — a required <code>ci/circleci:&lt;job&gt;</code>
-              check can wait forever if the workflow only reports at workflow level. If that is
-              not it, tell us and we will look.
+              Check the branch protection rules first — a required
+              <code>&lt;workflow&gt; / &lt;job&gt;</code> check can wait forever if the workflow is
+              renamed or only reports at workflow level. If that is not it, tell us and we will
+              look.
             </p>
             <p style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
               <a class="btn btn--primary" href="mailto:corporate@kibaos.com">Email Kiba Labs</a>

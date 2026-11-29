@@ -1,7 +1,7 @@
 name: Update build status
 
-# Regenerates status.json from the CircleCI and GitHub APIs so the status page
-# shows real pipeline results without exposing any token to the browser.
+# Regenerates status.json from the GitHub Actions API so the status page shows
+# real workflow results without exposing any token to the browser.
 on:
   schedule:
     - cron: '*/15 * * * *'
@@ -25,12 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch CircleCI and GitHub status
+      - name: Fetch GitHub Actions status
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Optional: add CIRCLECI_TOKEN as a repository secret if the projects
-          # are private or the anonymous rate limit is not enough.
-          CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
         run: python3 scripts/fetch_status.py
 
       - name: Commit status.json when it changed

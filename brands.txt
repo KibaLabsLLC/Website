@@ -27,7 +27,6 @@ Linux: operating system kernel
 Chamesle Linux: related project by Torter-RS — https://chamesle.org
 GitHub: https://github.com/KibaLabsLLC
 SourceForge: https://sourceforge.net/projects/kibaos/
-CircleCI: build source reported in status.json
 GitHub Actions: build source reported in status.json
 
 /* REPOSITORIES */

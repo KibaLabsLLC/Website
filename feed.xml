@@ -121,7 +121,7 @@
     <link rel="alternate" type="text/html" href="https://kibaos.com/status.html"/>
     <id>https://kibaos.com/status.html#updated-20261128</id>
     <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Live CI/CD status for KibaOS builds, read from CircleCI and GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request.</summary>
+    <summary>Live CI/CD status for KibaOS builds, read from GitHub Actions: every workflow, its newest run, recent history, and how each result reaches your pull request.</summary>
   </entry>
   <entry>
     <title>Legal &amp; Licenses — KibaOS</title>

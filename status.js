@@ -18,7 +18,7 @@
   };
 
   var OVERALL_TONE = { operational: 'ok', degraded: 'fail', partial: 'busy', unknown: 'fail' };
-  var PROVIDER = { circleci: 'CircleCI', github: 'GitHub Actions' };
+  var PROVIDER = { github: 'GitHub Actions' };
 
   function node(tag, className, text) {
     var element = document.createElement(tag);
@@ -262,10 +262,10 @@
         var time = node('time');
         time.dateTime = data.generated_at;
         time.textContent = relative(data.generated_at);
-        updated.appendChild(document.createTextNode('CircleCI + GitHub Actions, updated '));
+        updated.appendChild(document.createTextNode('GitHub Actions, updated '));
         updated.appendChild(time);
       } else {
-        updated.textContent = 'CircleCI + GitHub Actions';
+        updated.textContent = 'GitHub Actions';
       }
     }
 
@@ -291,7 +291,7 @@
       {
         label: 'Median run',
         value: fmtDuration(stats.median_duration_s),
-        note: 'completed CircleCI workflows and Actions runs'
+        note: 'completed GitHub Actions runs'
       },
       {
         label: 'Latest green build',
@@ -307,7 +307,7 @@
       if (!pipelines.length) {
         var empty = node('article', 'status-card status-card--placeholder');
         empty.appendChild(node('p', '', 'No workflow runs found in the last update.'));
-        empty.appendChild(node('p', 'status-card__hint', 'CircleCI and GitHub Actions have the current state.'));
+        empty.appendChild(node('p', 'status-card__hint', 'GitHub Actions has the current state.'));
         grid.appendChild(empty);
       } else {
         pipelines.forEach(function (run) { grid.appendChild(pipelineCard(run)); });
@@ -320,7 +320,7 @@
       var runs = (data.runs || []).slice(0, 8);
       if (!runs.length) {
         var row = node('tr');
-        var emptyCell = node('td', '', 'No runs were returned by CircleCI or GitHub in this update.');
+        var emptyCell = node('td', '', 'No runs were returned by GitHub in this update.');
         emptyCell.colSpan = 6;
         row.appendChild(emptyCell);
         body.appendChild(row);
@@ -356,7 +356,7 @@
     }
     setText('[data-status-updated]', 'Could not read status.json');
     setText('[data-status-summary-title]', 'Could not load build data');
-    setText('[data-status-summary-lede]', 'status.json did not load, so this page cannot show live results. CircleCI and GitHub Actions have the current state.');
+    setText('[data-status-summary-lede]', 'status.json did not load, so this page cannot show live results. GitHub Actions has the current state.');
     var note = document.querySelector('[data-status-sources]');
     if (note) {
       note.textContent = 'status.json could not be loaded (' + (error && error.message ? error.message : 'unknown error')
@@ -381,7 +381,7 @@
       grid.textContent = '';
       var card = node('article', 'status-card status-card--placeholder');
       card.appendChild(node('p', '', 'Build data could not be loaded.'));
-      card.appendChild(node('p', 'status-card__hint', 'Open CircleCI or GitHub Actions for the current state.'));
+      card.appendChild(node('p', 'status-card__hint', 'Open GitHub Actions for the current state.'));
       grid.appendChild(card);
     }
 
@@ -389,7 +389,7 @@
     if (body) {
       body.textContent = '';
       var row = node('tr');
-      var empty = node('td', '', 'Build data could not be loaded. Open CircleCI or GitHub Actions for the current state.');
+      var empty = node('td', '', 'Build data could not be loaded. Open GitHub Actions for the current state.');
       empty.colSpan = 6;
       row.appendChild(empty);
       body.appendChild(row);

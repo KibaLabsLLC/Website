@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Collect Kiba Labs build status from CircleCI and GitHub into status.json.
+"""Collect Kiba Labs build status from GitHub Actions into status.json.
 
-Public CircleCI projects and public GitHub repositories can be read without
-credentials. Set GITHUB_TOKEN and/or CIRCLECI_TOKEN in the environment to raise
-rate limits; tokens are never written to the output.
+Public GitHub repositories can be read without credentials. Set GITHUB_TOKEN in
+the environment to raise rate limits; the token is never written to the output.
 
 Run from anywhere: python3 scripts/fetch_status.py
 """
@@ -22,35 +21,15 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / 'status.json'
 USER_AGENT = 'kibaos-status/1.0 (+https://kibaos.com/status.html)'
 
-# Projects watched by the status page.
-CIRCLE_PROJECTS = ['KibaLabsLLC/KibaOS']
+# Repositories watched by the status page.
 GITHUB_REPOS = ['KibaLabsLLC/KibaOS', 'KibaLabsLLC/Lumen', 'KibaLabsLLC/Website']
 DEFAULT_BRANCH = 'main'
 PRIMARY_REPO = 'KibaLabsLLC/KibaOS'
 
-CIRCLE_PIPELINES_TO_READ = 8
 GITHUB_RUNS_PER_REPO = 20
 RUNS_IN_OUTPUT = 24
 FAILURE_WINDOW_DAYS = 7
 RECENT_WINDOW_HOURS = 24
-
-CIRCLE_STATUS = {
-    'success': 'success',
-    'failed': 'failed',
-    'failing': 'failed',
-    'error': 'failed',
-    'infrastructure_fail': 'failed',
-    'timedout': 'failed',
-    'unauthorized': 'failed',
-    'canceled': 'canceled',
-    'cancelled': 'canceled',
-    'running': 'running',
-    'on_hold': 'on_hold',
-    'queued': 'queued',
-    'not_run': 'skipped',
-    'skipped': 'skipped',
-    'not_running': 'skipped',
-}
 
 GITHUB_CONCLUSION = {
     'success': 'success',
@@ -108,11 +87,6 @@ def http_json(url, headers):
         return json.load(response)
 
 
-def circle_headers():
-    token = os.environ.get('CIRCLECI_TOKEN') or os.environ.get('CIRCLE_TOKEN')
-    return {'Authorization': 'Bearer %s' % token} if token else {}
-
-
 def github_headers():
     token = os.environ.get('GITHUB_TOKEN')
     headers = {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
@@ -142,51 +116,6 @@ def base_run(provider, repo, workflow):
         'url': None,
         'is_default_branch': False,
     }
-
-
-def collect_circleci():
-    """Return (runs, detail) for the configured CircleCI projects."""
-    runs = []
-    for slug in CIRCLE_PROJECTS:
-        project_url = ('https://circleci.com/api/v2/project/gh/%s/pipeline'
-                       % slug)
-        pipelines = http_json(project_url, circle_headers()).get('items', [])
-        for pipeline in pipelines[:CIRCLE_PIPELINES_TO_READ]:
-            pipeline_id = pipeline.get('id')
-            number = pipeline.get('number')
-            vcs = pipeline.get('vcs') or {}
-            branch = vcs.get('branch')
-            revision = vcs.get('revision') or ''
-            commit_message = (vcs.get('commit') or {}).get('subject') if isinstance(vcs.get('commit'), dict) else None
-            if not pipeline_id:
-                continue
-            try:
-                workflows = http_json('https://circleci.com/api/v2/pipeline/%s/workflow' % pipeline_id,
-                                      circle_headers()).get('items', [])
-            except urllib.error.HTTPError:
-                continue
-            for workflow in workflows:
-                started = parse_time(workflow.get('created_at'))
-                stopped = parse_time(workflow.get('stopped_at'))
-                raw_status = (workflow.get('status') or '').lower()
-                run = base_run('circleci', slug, workflow.get('name') or 'workflow')
-                run.update({
-                    'build': '#%s' % number if number is not None else None,
-                    'branch': branch,
-                    'commit': revision[:7] or None,
-                    'message': (commit_message or '').strip()[:120] or None,
-                    'status': CIRCLE_STATUS.get(raw_status, 'unknown'),
-                    'status_raw': workflow.get('status'),
-                    'started_at': iso(started),
-                    'finished_at': iso(stopped),
-                    'duration_s': seconds_between(started, stopped),
-                    'url': ('https://app.circleci.com/pipelines/github/%s/%s/workflows/%s'
-                            % (slug, number, workflow.get('id'))),
-                    'is_default_branch': branch == DEFAULT_BRANCH,
-                })
-                runs.append(run)
-    detail = 'CircleCI project %s' % ', '.join(CIRCLE_PROJECTS)
-    return runs, detail
 
 
 def collect_github():
@@ -244,7 +173,7 @@ def overall_state(pipelines, sources):
 def summarise(pipelines, sources, state, generated):
     if state == 'unknown':
         return ('Build data unavailable',
-                'Neither CircleCI nor GitHub could be reached for this update.')
+                'GitHub Actions could not be reached for this update.')
     failing = [p for p in pipelines if p['is_default_branch'] and p['status'] == 'failed']
     if state == 'degraded':
         names = ', '.join('%s (%s)' % (p['workflow'], p['repo_name']) for p in failing[:3])
@@ -362,7 +291,6 @@ def main():
     runs = []
 
     for name, collector, url in (
-        ('CircleCI', collect_circleci, 'https://app.circleci.com/pipelines/github/KibaLabsLLC'),
         ('GitHub Actions', collect_github, 'https://github.com/KibaLabsLLC'),
     ):
         try:
