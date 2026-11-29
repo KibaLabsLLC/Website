@@ -42,6 +42,8 @@ USER_AGENT = 'kibaos-status/1.0 (+https://kibaos.com/status.html)'
 GITHUB_REPOS = ['KibaLabsLLC/KibaOS', 'KibaLabsLLC/Lumen', 'KibaLabsLLC/Website']
 DEFAULT_BRANCH = 'main'
 PRIMARY_REPO = 'KibaLabsLLC/KibaOS'
+# Workflow that produces the KibaOS image, used to trace a download to a commit.
+IMAGE_WORKFLOW = 'Build KibaOS'
 
 GITHUB_RUNS_PER_REPO = 20
 RUNS_IN_OUTPUT = 24
@@ -432,8 +434,9 @@ def collect_health(runs):
 def collect_shipping(runs, release):
     """The newest green image build, so a download can be traced to a commit."""
     greens = [r for r in runs
-              if r['provider'] == 'circleci' and r['repo'] == PRIMARY_REPO
-              and r['status'] == 'success' and r['is_default_branch']]
+              if r['provider'] == 'github' and r['repo'] == PRIMARY_REPO
+              and r['status'] == 'success' and r['is_default_branch']
+              and IMAGE_WORKFLOW in (r.get('workflow') or '')]
     built = None
     if greens:
         best = max(greens, key=lambda r: parse_time(r['finished_at']) or sort_key(r))
@@ -520,7 +523,7 @@ def render_feed(incidents, state, title, summary):
         )
         body = '%s · %s. %d failed run(s).' % (
             incident['repo_name'],
-            'CircleCI' if incident['provider'] == 'circleci' else 'GitHub Actions',
+            'GitHub Actions',
             incident['failed_runs'],
         )
         if resolved:

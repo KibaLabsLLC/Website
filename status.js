@@ -582,11 +582,11 @@
     var published = shipping.published || (release.ok ? release : null);
 
     grid.appendChild(shipCard('Newest green image build',
-      'The last successful CircleCI image build on main in this window.', [
+      'The last successful image build on main in this window.', [
         { label: 'Build', value: built ? (built.build || '—') : 'not in this window' },
         { label: 'Commit', value: built ? (built.commit || '—') : '—' },
         { label: 'Finished', value: built ? fmtWhen(built.finished_at) : '—' },
-        { label: 'Run', value: built && built.url ? 'open in CircleCI' : '—', href: built ? built.url : null }
+        { label: 'Run', value: built && built.url ? 'open on GitHub' : '—', href: built ? built.url : null }
       ]));
 
     if (published) {
