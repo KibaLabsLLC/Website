@@ -1,0 +1,44 @@
+/* BRANDS */
+Organization: Kiba Labs, LLC (also written "Kiba Labs")
+Location: Aurora, Missouri, USA
+Contact: corporate@kibaos.com
+Site: https://kibaos.com/
+Copyright: © 2026 Kiba Labs, LLC
+
+Product: KibaOS
+Tagline: Fast. Simple. Limitless.
+Description: A free, user-friendly Linux desktop. KibaDE — based on the ChromiumOS Ash shell, built from the Lumen fork of Chromium — on an Arch Linux base, with the Chromium browser and the Apps and Games store.
+License: GNU GPL v3 (https://www.gnu.org/licenses/gpl-3.0.html)
+Download: https://sourceforge.net/projects/kibaos/
+Source: https://github.com/KibaLabsLLC/KibaOS
+
+Desktop environment: KibaDE
+Description: The KibaOS desktop environment, based on the Ash shell of ChromiumOS, built from the Lumen fork of Chromium.
+Mascot: Kiba — a raccoon
+Mark: the Kiba mark (favicon.svg, #kiba-mark)
+Color: #5e88ce (theme-color)
+
+/* THIRD PARTY */
+Lumen: the Kiba Labs fork of Chromium — https://github.com/KibaLabsLLC/Lumen
+Chromium: open-source browser project — https://www.chromium.org/
+ChromiumOS Ash: the Ash shell of ChromiumOS, the base of KibaDE
+Arch Linux: the base of KibaOS
+Linux: operating system kernel
+Chamesle Linux: related project by Torter-RS — https://chamesle.org
+GitHub: https://github.com/KibaLabsLLC
+SourceForge: https://sourceforge.net/projects/kibaos/
+GitHub Actions: build source reported in status.json
+
+/* REPOSITORIES */
+KibaLabsLLC/KibaOS — KibaOS source code and issue tracker
+KibaLabsLLC/Lumen — the Lumen fork of Chromium
+KibaLabsLLC/Website — this website
+
+/* TRADEMARKS */
+Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.
+Chromium is an open-source browser project — see chromium.org.
+All other trademarks belong to their respective owners.
+
+/* SOURCES */
+Compiled from humans.txt, llms.txt, index.html, legal.html, technical.html, kibaos.html, site.webmanifest, and status.json.
+Last update: 2026-11-29

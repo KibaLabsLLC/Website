@@ -9,12 +9,6 @@
   },
   "sources": [
     {
-      "name": "CircleCI",
-      "ok": true,
-      "detail": "CircleCI project KibaLabsLLC/KibaOS",
-      "url": "https://app.circleci.com/pipelines/github/KibaLabsLLC"
-    },
-    {
       "name": "GitHub Actions",
       "ok": true,
       "detail": "repositories KibaLabsLLC/KibaOS, KibaLabsLLC/Lumen, KibaLabsLLC/Website",
@@ -671,7 +665,7 @@
       "branch": "main"
     },
     {
-      "state": "resolved",
+      "state": "ongoing",
       "provider": "github",
       "repo": "KibaLabsLLC/Website",
       "repo_name": "Website",
