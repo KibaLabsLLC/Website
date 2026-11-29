@@ -14,7 +14,7 @@ Source: https://github.com/KibaLabsLLC/KibaOS
 
 Desktop environment: KibaDE
 Description: The KibaOS desktop environment, based on the Ash shell of ChromiumOS, built from the Lumen fork of Chromium.
-Mascot: Kiba — a raccoon
+Mascot: Gummi — a raccoon-type protogen
 Mark: the Kiba mark (favicon.svg, #kiba-mark)
 Color: #5e88ce (theme-color)
 
