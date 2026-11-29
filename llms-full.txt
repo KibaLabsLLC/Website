@@ -9,7 +9,6 @@ KibaOS pairs a hand-crafted desktop environment with a proven Linux foundation:
 - Desktop environment: KibaDE, based on the Ash shell of ChromiumOS, built from the Lumen fork of Chromium.
 - Base: Arch Linux.
 - Browser: Chromium, included by default.
-- Software installation: the Apps and Games store.
 - File management: the Files app.
 - Everyday tools: calculator, notes, and similar utilities.
 - Updates: quiet background updates; the system stays current without an update center.
@@ -39,7 +38,7 @@ Installing: download the image, write it to an 8 GB or larger USB stick, boot th
 
 First run: guided setup asks for language and accessibility options; everything else works out of the box.
 
-Everyday use: the KibaDE desktop provides the Chromium browser, the Apps and Games store, the Files app, and everyday tools. No terminal is required, though one is available.
+Everyday use: the KibaDE desktop provides the Chromium browser, the Files app, and everyday tools. No terminal is required, though one is available.
 
 Updates: the system updates quietly in the background and only asks for a restart when one is actually needed.
 

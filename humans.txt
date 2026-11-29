@@ -8,7 +8,7 @@ Site: https://kibaos.com/
 
 /* PRODUCT */
 Name: KibaOS
-Description: A free, user-friendly Linux desktop. KibaDE — based on the ChromiumOS Ash shell, built from the Lumen fork of Chromium — on an Arch Linux base, with the Chromium browser and the Apps and Games store.
+Description: A free, user-friendly Linux desktop. KibaDE — based on the ChromiumOS Ash shell, built from the Lumen fork of Chromium — on an Arch Linux base, with the Chromium browser.
 License: GNU GPL v3 (https://www.gnu.org/licenses/gpl-3.0.html)
 Download: https://sourceforge.net/projects/kibaos/
 Source: https://github.com/KibaLabsLLC/KibaOS

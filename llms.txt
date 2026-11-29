@@ -1,12 +1,12 @@
 # KibaOS
 
-> KibaOS is a free, user-friendly Linux desktop developed by Kiba Labs, LLC. It pairs the KibaDE desktop environment — based on the Ash shell of ChromiumOS, built from the Lumen fork of Chromium — with an Arch Linux base. KibaOS ships with the Chromium browser and the Apps and Games store, and its goal is to be as simple to use as possible.
+> KibaOS is a free, user-friendly Linux desktop developed by Kiba Labs, LLC. It pairs the KibaDE desktop environment — based on the Ash shell of ChromiumOS, built from the Lumen fork of Chromium — with an Arch Linux base. KibaOS ships with the Chromium browser, and its goal is to be as simple to use as possible.
 
 Key facts:
 - Desktop environment: KibaDE, based on the Ash shell of ChromiumOS, built from the Lumen fork of Chromium
 - Base: Arch Linux
 - Browser: Chromium
-- Software: Apps and Games store, Files app, everyday tools (calculator, notes)
+- Software: Files app, everyday tools (calculator, notes)
 - License: GNU GPL v3, free forever
 - Privacy: KibaOS does not collect or sell your data
 - Updates: quiet background updates

@@ -204,6 +204,7 @@ p, li { text-wrap: pretty; }
 .shapes::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--line), rgba(215, 225, 254, 0)); }
 @media (min-width: 640px) { .shapes { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .shapes { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 640px) { .shapes--three { grid-template-columns: repeat(3, 1fr); } }
 .shape-item { display: flex; flex-direction: column; background: var(--md-surface-container-lowest); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-lg-inc); padding: 1.9rem 1.6rem 2.1rem; box-shadow: var(--md-elevation-1); }
 .shape-item__icon { width: 52px; height: 52px; padding: 10px; box-sizing: content-box; border-radius: var(--md-shape-lg); background: var(--md-surface-container-high); margin-bottom: 1.3rem; }
 .shape-item__head { font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
