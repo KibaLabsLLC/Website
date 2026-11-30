@@ -93,14 +93,14 @@
   function appearance() {
     return {
       variables: {
-        colorPrimary: '#3a67b8',
-        colorText: '#101c2b',
-        colorTextSecondary: '#475670',
+        colorPrimary: '#2563eb',
+        colorText: '#0b1b3a',
+        colorTextSecondary: '#52627d',
         colorBackground: '#ffffff',
-        colorInputBackground: '#f7f9fd',
-        colorInputText: '#101c2b',
-        colorNeutral: '#101c2b',
-        borderRadius: '12px',
+        colorInputBackground: '#f4f8ff',
+        colorInputText: '#0b1b3a',
+        colorNeutral: '#0b1b3a',
+        borderRadius: '14px',
         fontFamily: "'Figtree', 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif",
         fontSize: '0.95rem'
       },
@@ -114,13 +114,14 @@
           width: '100%'
         },
         headerTitle: { fontWeight: '600', letterSpacing: '-0.02em' },
-        headerSubtitle: { color: '#475670' },
+        headerSubtitle: { color: '#52627d' },
         formButtonPrimary: {
           borderRadius: '999px',
           fontWeight: '500',
-          textTransform: 'none'
+          textTransform: 'none',
+          boxShadow: '0 10px 22px -14px rgba(37, 99, 235, 0.9)'
         },
-        footerActionLink: { color: '#3a67b8', fontWeight: '600' }
+        footerActionLink: { color: '#1d4ed8', fontWeight: '600' }
       }
     };
   }

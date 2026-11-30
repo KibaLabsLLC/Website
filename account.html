@@ -4,16 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>KibaOS Account — KibaOS</title>
-    <meta name="description" content="Your KibaOS account: sign in to manage your profile, sign-in methods and active sessions for the KibaOS website." />
+    <meta name="description" content="Your KibaOS account: sign in to manage your profile, sign-in methods and active sessions on kibaos.com and in KibaOS." />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://kibaos.com/account.html" />
     <meta property="og:title" content="KibaOS Account — KibaOS" />
-    <meta property="og:description" content="Your KibaOS account: sign in to manage your profile, sign-in methods and active sessions for the KibaOS website." />
+    <meta property="og:description" content="Your KibaOS account: sign in to manage your profile, sign-in methods and active sessions on kibaos.com and in KibaOS." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KibaOS" />
     <meta property="og:url" content="https://kibaos.com/account.html" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#5e88ce" />
+    <meta name="theme-color" content="#2563eb" />
     <meta name="author" content="Kiba Labs, LLC" />
     <meta name="copyright" content="© 2026 Kiba Labs, LLC" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -26,7 +26,7 @@
     <script src="clerk-config.js" defer></script>
     <script src="clerk.js" defer></script>
   </head>
-  <body>
+  <body class="account-page">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <symbol id="kiba-mark" viewBox="205 262 190 160">
         <g fill="#5e88ce" stroke="#5e88ce" stroke-width="14" stroke-linejoin="round">
@@ -79,7 +79,7 @@
     </header>
 
     <main id="main">
-      <section class="page-hero">
+      <section class="os-banner">
         <div class="container container--wide">
           <nav class="crumbs" aria-label="Breadcrumb">
             <ol>
@@ -87,12 +87,42 @@
               <li><span aria-current="page">Account</span></li>
             </ol>
           </nav>
-          <span class="eyebrow" style="margin-top: 1.4rem;">KibaOS Account</span>
-          <h1 class="section__title">Your KibaOS account.</h1>
-          <p class="section__lede">
-            One place for your profile, the ways you sign in and the sessions that are open.
-            Downloads stay free and never need an account.
-          </p>
+          <div class="os-banner__card">
+            <div class="os-banner__panel">
+              <span class="os-banner__badge">
+                <svg viewBox="0 0 190 160" aria-hidden="true" focusable="false"><use href="#kiba-mark" /></svg>
+              </span>
+              <p class="os-banner__eyebrow">KibaOS Account</p>
+              <h1 class="os-banner__title">Your KibaOS account.</h1>
+              <p class="os-banner__lede">
+                One place for your profile, the ways you sign in and the sessions that are open —
+                the same account on kibaos.com and in KibaOS itself. Downloads stay free and never need one.
+              </p>
+              <ul class="os-chips">
+                <li class="os-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.4 6.4l2.8 2.8M14.8 14.8l2.8 2.8M17.6 6.4l-2.8 2.8M9.2 14.8l-2.8 2.8" /></svg>
+                  Profile
+                </li>
+                <li class="os-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" /></svg>
+                  Sign-in methods
+                </li>
+                <li class="os-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z" /></svg>
+                  Sessions
+                </li>
+              </ul>
+            </div>
+            <div class="os-banner__art" aria-hidden="true">
+              <span class="os-blob os-blob--a"></span>
+              <span class="os-blob os-blob--b"></span>
+              <span class="os-blob os-blob--c"></span>
+              <span class="os-ring"></span>
+              <span class="os-tile os-tile--1"></span>
+              <span class="os-tile os-tile--2"></span>
+              <span class="os-spark"></span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -101,7 +131,16 @@
           <div class="account-states" aria-live="polite">
 
             <div class="account-loading" data-account-view="loading" hidden>
-              <p class="status-pill status-pill--busy">Loading sign-in…</p>
+              <div class="os-window">
+                <div class="os-window__bar" aria-hidden="true">
+                  <svg class="os-window__mark" viewBox="0 0 190 160" focusable="false"><use href="#kiba-mark" /></svg>
+                  <span class="os-window__title">Account</span>
+                  <span class="os-window__controls"><i></i><i></i><i></i></span>
+                </div>
+                <div class="os-window__body">
+                  <p class="status-pill status-pill--busy">Loading sign-in…</p>
+                </div>
+              </div>
             </div>
 
             <div class="account-note account-note--setup" data-account-view="setup" hidden>
@@ -128,16 +167,28 @@
             </div>
 
             <div class="account-gate" data-account-view="gate" hidden>
-              <div class="account-panel account-panel--auth">
-                <h2 class="account-panel__title">Sign in or create your account.</h2>
-                <p class="account-panel__lede">
-                  Use whichever method you set up — email, a passkey or a connected provider.
-                </p>
-                <div class="clerk-mount" data-account-signin></div>
+              <div class="os-window">
+                <div class="os-window__bar" aria-hidden="true">
+                  <svg class="os-window__mark" viewBox="0 0 190 160" focusable="false"><use href="#kiba-mark" /></svg>
+                  <span class="os-window__title">Sign in</span>
+                  <span class="os-window__controls"><i></i><i></i><i></i></span>
+                </div>
+                <div class="os-window__body account-panel account-panel--auth">
+                  <h2 class="account-panel__title">Sign in or create your account.</h2>
+                  <p class="account-panel__lede">
+                    Use whichever method you set up — email, a passkey or a connected provider.
+                  </p>
+                  <div data-account-signin></div>
+                </div>
               </div>
               <aside class="stack">
                 <article class="resource-card">
-                  <h2>What the account is for</h2>
+                  <div class="os-card__head">
+                    <span class="os-card__icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.6v.2" /></svg>
+                    </span>
+                    <h2>What the account is for</h2>
+                  </div>
                   <ul class="account-why">
                     <li>Keep your name, photo and email addresses in one place.</li>
                     <li>Review the sign-in methods and sessions that can reach your account.</li>
@@ -145,10 +196,15 @@
                   </ul>
                 </article>
                 <article class="resource-card">
-                  <h2>Only the website</h2>
+                  <div class="os-card__head">
+                    <span class="os-card__icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z" /></svg>
+                    </span>
+                    <h2>Website and OS</h2>
+                  </div>
                   <p>
-                    Your KibaOS installation stays account-free: signing in here covers your
-                    KibaOS website account, not the computer on your desk.
+                    The same KibaOS account signs you in here and in KibaOS itself, so your profile,
+                    sign-in methods and sessions carry over. Downloads still need no account at all.
                   </p>
                   <p>
                     How account data is handled is in the
@@ -159,76 +215,95 @@
             </div>
 
             <div class="account-dash" data-account-view="dash" hidden>
-              <article class="account-summary">
-                <div class="account-identity">
-                  <div class="account-avatar" data-account-avatar aria-hidden="true"></div>
-                  <div class="account-identity__copy">
-                    <h2 class="account-identity__name" data-account-name>—</h2>
-                    <p class="account-identity__email" data-account-email>—</p>
-                    <span class="status-pill status-pill--ok">Signed in</span>
+              <div class="os-window">
+                <div class="os-window__bar" aria-hidden="true">
+                  <svg class="os-window__mark" viewBox="0 0 190 160" focusable="false"><use href="#kiba-mark" /></svg>
+                  <span class="os-window__title">Account</span>
+                  <span class="os-window__controls"><i></i><i></i><i></i></span>
+                </div>
+                <div class="os-window__body">
+                  <article class="account-summary">
+                    <div class="account-identity">
+                      <div class="account-avatar" data-account-avatar aria-hidden="true"></div>
+                      <div class="account-identity__copy">
+                        <h2 class="account-identity__name" data-account-name>—</h2>
+                        <p class="account-identity__email" data-account-email>—</p>
+                        <span class="status-pill status-pill--ok">Signed in</span>
+                      </div>
+                    </div>
+                    <div class="account-summary__actions">
+                      <button class="btn btn--quiet" type="button" data-account-signout>Sign out</button>
+                    </div>
+                    <p class="account-inline-error" data-account-inline-error role="alert" hidden></p>
+                  </article>
+
+                  <dl class="account-facts">
+                    <div class="account-facts__row">
+                      <dt>Account ID</dt>
+                      <dd><span class="mono" data-account-fact="id">—</span></dd>
+                    </div>
+                    <div class="account-facts__row">
+                      <dt>Member since</dt>
+                      <dd data-account-fact="joined">—</dd>
+                    </div>
+                    <div class="account-facts__row">
+                      <dt>Last signed in</dt>
+                      <dd data-account-fact="lastSignIn">—</dd>
+                    </div>
+                    <div class="account-facts__row">
+                      <dt>Sign-in methods</dt>
+                      <dd data-account-fact="methods">—</dd>
+                    </div>
+                    <div class="account-facts__row">
+                      <dt>Email addresses</dt>
+                      <dd data-account-fact="emails">—</dd>
+                    </div>
+                  </dl>
+
+                  <div class="account-dash__grid">
+                    <section class="account-panel" aria-labelledby="profile-heading">
+                      <h2 class="account-panel__title" id="profile-heading">Profile and security</h2>
+                      <p class="account-panel__lede">
+                        Update your details, add a sign-in method, turn on two-factor authentication,
+                        review active sessions or delete the account.
+                      </p>
+                      <div data-account-profile></div>
+                    </section>
+
+                    <aside class="stack">
+                      <article class="resource-card">
+                        <div class="os-card__head">
+                          <span class="os-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                          </span>
+                          <h2>Jump back in</h2>
+                        </div>
+                        <ul class="hub-list">
+                          <li><a href="downloads.html">Download KibaOS</a></li>
+                          <li><a href="docs.html">Documentation</a></li>
+                          <li><a href="status.html">Build status</a></li>
+                          <li><a href="changelog.html">Release history</a></li>
+                          <li><a href="contact.html">Contact Kiba Labs</a></li>
+                        </ul>
+                      </article>
+                      <article class="resource-card">
+                        <div class="os-card__head">
+                          <span class="os-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3" /><path d="M8 10V7a4 4 0 1 1 8 0v3" /></svg>
+                          </span>
+                          <h2>Your desktop stays yours</h2>
+                        </div>
+                        <p>
+                          Signing in gives you your profile and sessions, nothing more — no telemetry,
+                          no device list, no data collection.
+                        </p>
+                        <p>
+                          <a class="inline" href="security.html">How KibaOS handles privacy</a>
+                        </p>
+                      </article>
+                    </aside>
                   </div>
                 </div>
-                <div class="account-summary__actions">
-                  <button class="btn btn--quiet" type="button" data-account-signout>Sign out</button>
-                </div>
-                <p class="account-inline-error" data-account-inline-error role="alert" hidden></p>
-              </article>
-
-              <dl class="account-facts">
-                <div class="account-facts__row">
-                  <dt>Account ID</dt>
-                  <dd><span class="mono" data-account-fact="id">—</span></dd>
-                </div>
-                <div class="account-facts__row">
-                  <dt>Member since</dt>
-                  <dd data-account-fact="joined">—</dd>
-                </div>
-                <div class="account-facts__row">
-                  <dt>Last signed in</dt>
-                  <dd data-account-fact="lastSignIn">—</dd>
-                </div>
-                <div class="account-facts__row">
-                  <dt>Sign-in methods</dt>
-                  <dd data-account-fact="methods">—</dd>
-                </div>
-                <div class="account-facts__row">
-                  <dt>Email addresses</dt>
-                  <dd data-account-fact="emails">—</dd>
-                </div>
-              </dl>
-
-              <div class="account-dash__grid">
-                <section class="account-panel" aria-labelledby="profile-heading">
-                  <h2 class="account-panel__title" id="profile-heading">Profile and security</h2>
-                  <p class="account-panel__lede">
-                    Update your details, add a sign-in method, turn on two-factor authentication,
-                    review active sessions or delete the account.
-                  </p>
-                  <div class="clerk-mount" data-account-profile></div>
-                </section>
-
-                <aside class="stack">
-                  <article class="resource-card">
-                    <h2>Jump back in</h2>
-                    <ul class="hub-list">
-                      <li><a href="downloads.html">Download KibaOS</a></li>
-                      <li><a href="docs.html">Documentation</a></li>
-                      <li><a href="status.html">Build status</a></li>
-                      <li><a href="changelog.html">Release history</a></li>
-                      <li><a href="contact.html">Contact Kiba Labs</a></li>
-                    </ul>
-                  </article>
-                  <article class="resource-card">
-                    <h2>Your desktop stays yours</h2>
-                    <p>
-                      Nothing about your KibaOS installation is linked to this account: no telemetry,
-                      no device list, no data collection.
-                    </p>
-                    <p>
-                      <a class="inline" href="security.html">How KibaOS handles privacy</a>
-                    </p>
-                  </article>
-                </aside>
               </div>
             </div>
 
