@@ -47,7 +47,6 @@ Key facts:
 
 ## Non-HTML
 
-- [KBook hardware](https://kibaos.com/hardware.html): the funding-stage 15.6-inch KibaOS laptop, target specification and funded stages
 - [Funding](https://kibaos.com/funding.html): GitHub Sponsors, what sponsorship pays for and what it will not claim
 - [status.json](https://kibaos.com/status.json): generated build status data from GitHub Actions — overall state, stats, running jobs, CI health, release and shipping provenance, pipelines, recent runs, incidents
 - [status.xml](https://kibaos.com/status.xml): Atom feed of build failures and recoveries, one entry per incident

@@ -18,7 +18,6 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
     'index.html': ('monthly', '1.0'),
     'kibaos.html': ('monthly', '0.9'),
-    'hardware.html': ('monthly', '0.9'),
     'funding.html': ('monthly', '0.7'),
     'downloads.html': ('monthly', '0.9'),
     'docs.html': ('monthly', '0.9'),

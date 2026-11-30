@@ -33,18 +33,11 @@
     <summary>KibaOS is a free, user-friendly Linux desktop: the KibaDE environment, based on ChromiumOS Ash via the Lumen fork of Chromium, on an Arch Linux base. Free forever.</summary>
   </entry>
   <entry>
-    <title>KBook — a KibaOS laptop (funding stage) — KibaOS</title>
-    <link rel="alternate" type="text/html" href="https://kibaos.com/hardware.html"/>
-    <id>https://kibaos.com/hardware.html#updated-20261129</id>
-    <updated>2026-11-29T00:00:00Z</updated>
-    <summary>KBook is a 15.6-inch silver laptop designed by Kiba Labs to ship KibaOS preinstalled. It is in the funding stage: target specifications, no sales, and a public plan for tooling and a pilot batch.</summary>
-  </entry>
-  <entry>
-    <title>Funding — support KibaOS and the KBook — KibaOS</title>
+    <title>Funding — support KibaOS — KibaOS</title>
     <link rel="alternate" type="text/html" href="https://kibaos.com/funding.html"/>
     <id>https://kibaos.com/funding.html#updated-20261129</id>
     <updated>2026-11-29T00:00:00Z</updated>
-    <summary>Fund KibaOS development and the KBook laptop through GitHub Sponsors. What sponsorship pays for, how the hardware stages are gated, and what is reported publicly.</summary>
+    <summary>Fund KibaOS development through GitHub Sponsors. What sponsorship pays for, how stages are gated, and what is reported publicly.</summary>
   </entry>
   <entry>
     <title>Download KibaOS</title>
