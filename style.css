@@ -637,7 +637,7 @@ h1, h2, h3 { letter-spacing: -0.005em; font-weight: 600; line-height: 1.15; }
 .page-hero { padding: clamp(2rem, 6vw, 4rem) 0 clamp(0.5rem, 2vw, 1rem); }
 
 /* Cards: outlined, 12dp corners, no shadow at rest */
-.shape-item, .value-card, .team-card, .resource-card, .status-card, .app-list, .build-table-wrap, .health-card, .ship-card, .never-card { background: var(--md-surface-container-lowest); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-md); box-shadow: none; }
+.shape-item, .value-card, .team-card, .resource-card, .status-card, .app-list, .build-table-wrap, .health-card, .ship-card { background: var(--md-surface-container-lowest); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-md); box-shadow: none; }
 .shape-item:hover, .team-card:hover, .value-card:hover { box-shadow: var(--md-elev-1); border-color: var(--md-outline-variant); }
 .resource-card { padding: 1.75rem 1.6rem; }
 .resource-card h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: 0; }
@@ -739,15 +739,6 @@ a.ship-card__value { color: var(--md-primary); font-weight: 600; }
 .live-band .btn--quiet { border-color: var(--md-on-primary-container); color: var(--md-on-primary-container); }
 @media (max-width: 820px) { .live-band { grid-template-columns: 1fr; } .live-band .btn { justify-self: start; } }
 
-/* "What KibaOS never does" */
-.never-list { list-style: none; display: grid; gap: 1rem; }
-@media (min-width: 720px) { .never-list { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1020px) { .never-list { grid-template-columns: repeat(4, 1fr); } }
-.never-card { padding: 1.5rem 1.4rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.never-card h3 { font-size: 1rem; font-weight: 600; }
-.never-card p { color: var(--md-on-surface-variant); font-size: 0.9375rem; flex: 1; }
-.never-card a { color: var(--md-primary); font-weight: 600; font-size: 0.875rem; text-decoration: none; }
-.never-card a:hover { text-decoration: underline; }
 .release-line, .release-note { color: var(--md-on-surface-variant); font-size: 0.9375rem; }
 .release-line a, .release-note a { color: var(--md-primary); font-weight: 600; }
 
