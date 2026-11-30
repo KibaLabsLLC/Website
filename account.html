@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KibaOS Account — KibaOS</title>
+    <meta name="description" content="Your KibaOS account: sign in to manage your profile, sign-in methods and active sessions for the KibaOS website." />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://kibaos.com/account.html" />
+    <meta property="og:title" content="KibaOS Account — KibaOS" />
+    <meta property="og:description" content="Your KibaOS account: sign in to manage your profile, sign-in methods and active sessions for the KibaOS website." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KibaOS" />
+    <meta property="og:url" content="https://kibaos.com/account.html" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#5e88ce" />
+    <meta name="author" content="Kiba Labs, LLC" />
+    <meta name="copyright" content="© 2026 Kiba Labs, LLC" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="main.js" defer></script>
+    <script src="clerk-config.js" defer></script>
+    <script src="clerk.js" defer></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="kiba-mark" viewBox="205 262 190 160">
+        <g fill="#5e88ce" stroke="#5e88ce" stroke-width="14" stroke-linejoin="round">
+          <path d="M221 404 L273 275 H379 L299 404 Z" />
+          <path d="M329 407 L352 366 L381 407 Z" />
+        </g>
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="header">
+      <div class="container container--wide header__inner">
+        <a class="brand" href="index.html" aria-label="KibaOS home">
+          <svg class="brand__mark" viewBox="0 0 190 160" aria-hidden="true" focusable="false"><use href="#kiba-mark" /></svg>
+          <span class="brand__name">KibaOS</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="kibaos.html">KibaOS</a></li>
+            <li><a class="nav__link" href="downloads.html">Downloads</a></li>
+            <li><a class="nav__link" href="docs.html">Documentation</a></li>
+            <li><a class="nav__link" href="news.html">Newsroom</a></li>
+            <li><a class="nav__link" href="about.html">About us</a></li>
+            <li><a class="nav__link" href="team.html">Team</a></li>
+            <li><a class="nav__link" href="account.html" aria-current="page">Account</a></li>
+            <li><a class="btn btn--primary btn--sm" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">Download</a></li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobile-nav" data-nav-drawer data-open="false">
+        <ul class="mobile-nav__list">
+          <li><a class="mobile-nav__link" href="kibaos.html">KibaOS</a></li>
+          <li><a class="mobile-nav__link" href="downloads.html">Downloads</a></li>
+          <li><a class="mobile-nav__link" href="funding.html">Funding</a></li>
+          <li><a class="mobile-nav__link" href="docs.html">Documentation</a></li>
+          <li><a class="mobile-nav__link" href="news.html">Newsroom</a></li>
+          <li><a class="mobile-nav__link" href="about.html">About us</a></li>
+          <li><a class="mobile-nav__link" href="team.html">Team</a></li>
+          <li><a class="mobile-nav__link" href="account.html" aria-current="page">Account</a></li>
+          <li><a class="mobile-nav__link" href="kibaos.html#faq">Questions</a></li>
+          <li><a class="mobile-nav__link" href="contact.html">Contact</a></li>
+          <li><a class="mobile-nav__link" href="directory.html">Site directory</a></li>
+          <li><a class="mobile-nav__link" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">Download</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container container--wide">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li><span aria-current="page">Account</span></li>
+            </ol>
+          </nav>
+          <span class="eyebrow" style="margin-top: 1.4rem;">KibaOS Account</span>
+          <h1 class="section__title">Your KibaOS account.</h1>
+          <p class="section__lede">
+            One place for your profile, the ways you sign in and the sessions that are open.
+            Downloads stay free and never need an account.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: clamp(1.5rem, 4vw, 2.5rem);">
+        <div class="container">
+          <div class="account-states" aria-live="polite">
+
+            <div class="account-loading" data-account-view="loading" hidden>
+              <p class="status-pill status-pill--busy">Loading sign-in…</p>
+            </div>
+
+            <div class="account-note account-note--setup" data-account-view="setup" hidden>
+              <h2 class="account-note__title">Clerk is not connected yet.</h2>
+              <p class="account-note__body">
+                Add your Clerk publishable key to <code>clerk-config.js</code> —
+                <code>window.KIBA_CLERK.publishableKey</code> — and reload this page. The publishable key is
+                public; the secret key never belongs on this site.
+              </p>
+              <p class="account-note__body">
+                In the Clerk Dashboard, add <code>https://kibaos.com</code> and your local development origin
+                under <strong>Allowed origins</strong> so sign-in works on both.
+              </p>
+            </div>
+
+            <div class="account-note account-note--error" data-account-view="error" hidden>
+              <h2 class="account-note__title">Sign-in could not be loaded.</h2>
+              <p class="account-note__body" data-account-error-message>
+                Check the publishable key in <code>clerk-config.js</code> and reload the page.
+              </p>
+              <p class="account-note__body">
+                Still stuck? Write to <a href="mailto:corporate@kibaos.com">corporate@kibaos.com</a>.
+              </p>
+            </div>
+
+            <div class="account-gate" data-account-view="gate" hidden>
+              <div class="account-panel account-panel--auth">
+                <h2 class="account-panel__title">Sign in or create your account.</h2>
+                <p class="account-panel__lede">
+                  Use whichever method you set up — email, a passkey or a connected provider.
+                </p>
+                <div class="clerk-mount" data-account-signin></div>
+              </div>
+              <aside class="stack">
+                <article class="resource-card">
+                  <h2>What the account is for</h2>
+                  <ul class="account-why">
+                    <li>Keep your name, photo and email addresses in one place.</li>
+                    <li>Review the sign-in methods and sessions that can reach your account.</li>
+                    <li>Close a session or delete the account yourself, at any time.</li>
+                  </ul>
+                </article>
+                <article class="resource-card">
+                  <h2>Only the website</h2>
+                  <p>
+                    Your KibaOS installation stays account-free: signing in here covers your
+                    KibaOS website account, not the computer on your desk.
+                  </p>
+                  <p>
+                    How account data is handled is in the
+                    <a class="inline" href="privacypolicy.html">privacy policy</a>.
+                  </p>
+                </article>
+              </aside>
+            </div>
+
+            <div class="account-dash" data-account-view="dash" hidden>
+              <article class="account-summary">
+                <div class="account-identity">
+                  <div class="account-avatar" data-account-avatar aria-hidden="true"></div>
+                  <div class="account-identity__copy">
+                    <h2 class="account-identity__name" data-account-name>—</h2>
+                    <p class="account-identity__email" data-account-email>—</p>
+                    <span class="status-pill status-pill--ok">Signed in</span>
+                  </div>
+                </div>
+                <div class="account-summary__actions">
+                  <button class="btn btn--quiet" type="button" data-account-signout>Sign out</button>
+                </div>
+                <p class="account-inline-error" data-account-inline-error role="alert" hidden></p>
+              </article>
+
+              <dl class="account-facts">
+                <div class="account-facts__row">
+                  <dt>Account ID</dt>
+                  <dd><span class="mono" data-account-fact="id">—</span></dd>
+                </div>
+                <div class="account-facts__row">
+                  <dt>Member since</dt>
+                  <dd data-account-fact="joined">—</dd>
+                </div>
+                <div class="account-facts__row">
+                  <dt>Last signed in</dt>
+                  <dd data-account-fact="lastSignIn">—</dd>
+                </div>
+                <div class="account-facts__row">
+                  <dt>Sign-in methods</dt>
+                  <dd data-account-fact="methods">—</dd>
+                </div>
+                <div class="account-facts__row">
+                  <dt>Email addresses</dt>
+                  <dd data-account-fact="emails">—</dd>
+                </div>
+              </dl>
+
+              <div class="account-dash__grid">
+                <section class="account-panel" aria-labelledby="profile-heading">
+                  <h2 class="account-panel__title" id="profile-heading">Profile and security</h2>
+                  <p class="account-panel__lede">
+                    Update your details, add a sign-in method, turn on two-factor authentication,
+                    review active sessions or delete the account.
+                  </p>
+                  <div class="clerk-mount" data-account-profile></div>
+                </section>
+
+                <aside class="stack">
+                  <article class="resource-card">
+                    <h2>Jump back in</h2>
+                    <ul class="hub-list">
+                      <li><a href="downloads.html">Download KibaOS</a></li>
+                      <li><a href="docs.html">Documentation</a></li>
+                      <li><a href="status.html">Build status</a></li>
+                      <li><a href="changelog.html">Release history</a></li>
+                      <li><a href="contact.html">Contact Kiba Labs</a></li>
+                    </ul>
+                  </article>
+                  <article class="resource-card">
+                    <h2>Your desktop stays yours</h2>
+                    <p>
+                      Nothing about your KibaOS installation is linked to this account: no telemetry,
+                      no device list, no data collection.
+                    </p>
+                    <p>
+                      <a class="inline" href="security.html">How KibaOS handles privacy</a>
+                    </p>
+                  </article>
+                </aside>
+              </div>
+            </div>
+
+          </div>
+
+          <noscript>
+            <p class="account-note account-note__body">Signing in needs JavaScript turned on. Everything else on the site works without it.</p>
+          </noscript>
+
+          <p class="account-footnote">
+            Authentication is provided by Clerk. Kiba Labs never sees or stores your password.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container container--wide">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="brand" href="index.html" aria-label="KibaOS home">
+              <svg class="brand__mark" viewBox="0 0 190 160" aria-hidden="true" focusable="false"><use href="#kiba-mark" /></svg>
+              <span class="brand__name">KibaOS</span>
+            </a>
+            <p>Made by Kiba Labs, LLC. Free and open to everyone.</p>
+            <p style="margin-top: 0.75rem;"><a class="feed-note" href="feed.xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Site updates feed (Atom)</a></p>
+          </div>
+          <div>
+            <h2 class="footer__heading">Get started</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="kibaos.html">KibaOS</a></li>
+              <li><a class="footer__link" href="downloads.html">Downloads</a></li>
+              <li><a class="footer__link" href="kibaos.html#install">Install guide</a></li>
+              <li><a class="footer__link" href="docs.html">Documentation</a></li>
+              <li><a class="footer__link" href="kibaos.html#faq">FAQ</a></li>
+              <li><a class="footer__link" href="compatibility.html">Compatibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__heading">Product</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="funding.html">Funding</a></li>
+              <li><a class="footer__link" href="technical.html">Technical details</a></li>
+              <li><a class="footer__link" href="changelog.html">Changelog</a></li>
+              <li><a class="footer__link" href="roadmap.html">Roadmap</a></li>
+              <li><a class="footer__link" href="security.html">Security</a></li>
+              <li><a class="footer__link" href="status.html">Build status</a></li>
+              <li><a class="footer__link" href="accessibility.html">Accessibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__heading">Project</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="about.html">About us</a></li>
+              <li><a class="footer__link" href="team.html">Team</a></li>
+              <li><a class="footer__link" href="account.html" aria-current="page">Account</a></li>
+              <li><a class="footer__link" href="directory.html">Site directory</a></li>
+              <li><a class="footer__link" href="news.html">Newsroom</a></li>
+              <li><a class="footer__link" href="contact.html">Contact</a></li>
+              <li><a class="footer__link" href="https://github.com/KibaLabsLLC/KibaOS" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a class="footer__link" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">SourceForge</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <ul class="footer__legal-links" style="grid-column: 1 / -1;">
+            <li><a href="legal.html">Legal &amp; licenses</a></li>
+            <li><a href="privacypolicy.html">Privacy</a></li>
+            <li><a href="mtos.html">Mobile terms</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+          <p>&copy; 2026 Kiba Labs, LLC. KibaOS is free and open-source software.</p>
+          <p>Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. All other marks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

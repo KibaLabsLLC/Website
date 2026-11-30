@@ -766,3 +766,87 @@ a.ship-card__value { color: var(--md-primary); font-weight: 600; }
 .step-list__num { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: var(--md-shape-full); background: var(--md-primary-container); color: var(--md-on-primary-container); font-size: 0.8125rem; font-weight: 600; }
 .step-list__item h3 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.2rem; }
 .step-list__item p { font-size: 0.875rem; color: var(--md-on-surface-variant); }
+
+/* =========================================================================
+   KibaOS Account: sign-in gate and dashboard
+   clerk.js shows one [data-account-view] block at a time; the blocks use
+   grid or flex display, so [hidden] needs to win explicitly.
+   ========================================================================= */
+.account-states { display: grid; gap: 1.5rem; }
+.account-states > [data-account-view][hidden] { display: none !important; }
+
+.account-loading { display: flex; justify-content: flex-start; }
+
+.account-note { border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-lg); background: var(--md-surface-container-low); padding: clamp(1.25rem, 4vw, 2rem); }
+.account-note--setup { background: var(--md-primary-container); border-color: transparent; color: var(--md-on-primary-container); }
+.account-note--error { background: var(--md-error-container); border-color: transparent; color: var(--md-on-error-container); }
+.account-note__title { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+.account-note__body { font-size: 0.9375rem; max-width: 68ch; }
+.account-note__body + .account-note__body { margin-top: 0.6rem; }
+.account-note code { font-family: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, 'Courier New', monospace; font-size: 0.85em; background: rgba(255, 255, 255, 0.65); border-radius: 0.35rem; padding: 0.05rem 0.4rem; }
+.account-note a { color: inherit; font-weight: 600; }
+
+.account-gate { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .account-gate { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; } }
+
+.account-panel { background: var(--md-surface-container-lowest); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-xl); padding: clamp(1.35rem, 4vw, 2.25rem); }
+.account-panel--auth { display: grid; align-content: start; }
+.account-panel__title { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem); font-weight: 600; letter-spacing: -0.02em; }
+.account-panel__lede { color: var(--md-on-surface-variant); font-size: 0.9375rem; max-width: 46ch; margin-top: 0.4rem; margin-bottom: 1.35rem; }
+
+.clerk-mount { display: grid; align-content: start; min-height: 260px; }
+.clerk-mount > * { width: 100%; }
+
+.account-dash { display: grid; gap: 1.5rem; }
+
+.account-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; background: var(--md-surface-container); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-xl); padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 4vw, 2rem); }
+.account-identity { display: flex; align-items: center; gap: 1.1rem; min-width: 0; }
+.account-avatar { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: linear-gradient(135deg, #a9bffa, #3a67b8); color: #fff; font-weight: 600; font-size: 1.3rem; letter-spacing: 0.02em; }
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-identity__copy { display: grid; gap: 0.3rem; min-width: 0; }
+.account-identity__name { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem); font-weight: 600; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.account-identity__email { color: var(--md-on-surface-variant); font-size: 0.9375rem; overflow-wrap: anywhere; }
+.account-identity__copy .status-pill { justify-self: start; margin-top: 0.15rem; }
+.account-summary__actions { margin-left: auto; }
+.account-inline-error { flex-basis: 100%; color: var(--md-on-error-container); background: var(--md-error-container); border-radius: var(--md-shape-sm); padding: 0.5rem 0.85rem; font-size: 0.875rem; }
+.account-inline-error[hidden] { display: none !important; }
+
+.account-facts { display: grid; background: var(--md-surface-container-lowest); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-lg); padding: 0.4rem 1.25rem; }
+@media (min-width: 760px) { .account-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } }
+.account-facts__row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--md-outline-variant); }
+.account-facts__row:last-child { border-bottom: 0; }
+@media (min-width: 760px) { .account-facts__row:nth-last-child(2) { border-bottom: 0; } }
+.account-facts dt { color: var(--md-on-surface-variant); font-size: 0.875rem; }
+.account-facts dd { font-weight: 600; font-size: 0.9375rem; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.account-dash__grid { display: grid; gap: 1.25rem; }
+@media (min-width: 960px) { .account-dash__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: start; } }
+
+.account-why { list-style: none; display: grid; gap: 0.6rem; color: var(--md-on-surface-variant); font-size: 0.9375rem; margin-top: 0.35rem; }
+.account-why li { position: relative; padding-left: 1.7rem; }
+.account-why li::before { content: ''; position: absolute; left: 0; top: 0.3em; width: 1rem; height: 1rem; border-radius: 50%; background: var(--md-tertiary-container) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e2718' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E") center / 0.62rem no-repeat; }
+
+.account-footnote { margin-top: 1.5rem; color: var(--faint); font-size: 0.875rem; }
+
+/* Account content is swapped in by clerk.js, not scrolled into: keep the
+   scroll-reveal system from hiding cards that arrive after the observer ran. */
+html.js .account-states .reveal:not(.is-shown) { opacity: 1; }
+html.js .account-states .reveal:not(.is-shown) .pop-in { opacity: 1; transform: none; }
+
+/* Clerk's card has a min-content width of its own; keep the account grid
+   tracks shrinkable so the sign-in panel never pushes the page sideways. */
+.account-gate, .account-dash { grid-template-columns: minmax(0, 1fr); }
+.account-gate > *, .account-dash > *, .account-dash__grid > * { min-width: 0; }
+.clerk-mount .cl-card, .clerk-mount .cl-cardBox, .clerk-mount .cl-rootBox { min-width: 0; max-width: 100%; }
+
+/* The Clerk card ships with its own min width and negative margins; give the
+   mount an explicit width and let the card fill it, edge to edge on phones. */
+.clerk-mount { width: 100%; min-width: 0; }
+.clerk-mount .cl-card,
+.clerk-mount .cl-cardBox,
+.clerk-mount .cl-rootBox { width: 100% !important; min-width: 0 !important; margin-inline: 0 !important; }
+@media (max-width: 520px) {
+  .account-panel--auth { padding-inline: 0; padding-block: 1.25rem; }
+  .account-panel--auth .account-panel__title,
+  .account-panel--auth .account-panel__lede { padding-inline: 1.25rem; }
+}
