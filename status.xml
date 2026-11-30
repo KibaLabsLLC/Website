@@ -1,34 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>KibaOS build incidents</title>
-  <subtitle>No workflow is failing on main. Last update 30 November 2026, 04:03 UTC.</subtitle>
+  <subtitle>Failing now: cargo in /kibaosfs/workspace/crates/kibaosfs-core for sevenz-rust2 - Update #1740440567 (KibaOS), Prune Workflow Records (KibaOS), cargo in /kibaosfs/workspace/crates/kibaosfs-core for zip - Update #1740345143 (KibaOS) and 4 more. Every other workflow is green.</subtitle>
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-11-30T03:38:22Z</updated>
+  <updated>2026-11-30T15:08:28Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
   <entry>
-    <title>Build KibaOS failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-11-29T19%3A56%3A59Z</id>
-    <updated>2026-11-30T03:38:22Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46346133708"/>
-    <summary>KibaOS · GitHub Actions. 12 failed run(s).</summary>
+    <title>cargo in /kibaosfs/workspace/crates/kibaosfs-core for sevenz-rust2 - Update #1740440567 failed on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-cargo%20in%20%2Fkibaosfs%2Fworkspace%2Fcrates%2Fkibaosfs-core%20for%20sevenz-rust2%20-%20Update%20%231740440567-2026-11-30T15%3A07%3A48Z</id>
+    <updated>2026-11-30T15:08:28Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46446703877"/>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s).</summary>
     <category term="ongoing"/>
   </entry>
   <entry>
-    <title>Build KibaOS recovered on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-11-29T14%3A22%3A42Z</id>
-    <updated>2026-11-29T15:03:20Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46272493843"/>
-    <summary>KibaOS · GitHub Actions. 1 failed run(s). Recovered 2026-11-29T15:44:25Z.</summary>
-    <category term="resolved"/>
+    <title>Prune Workflow Records failed on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Prune%20Workflow%20Records-2026-11-30T14%3A34%3A01Z</id>
+    <updated>2026-11-30T14:35:51Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46440379204"/>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s).</summary>
+    <category term="ongoing"/>
   </entry>
   <entry>
-    <title>trim-chromium recovered on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FLumen-trim-chromium-2026-11-25T14%3A03%3A33Z</id>
-    <updated>2026-11-25T14:25:37Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/Lumen/actions/runs/45632722047"/>
-    <summary>Lumen · GitHub Actions. 2 failed run(s). Recovered 2026-11-25T14:40:45Z.</summary>
-    <category term="resolved"/>
+    <title>cargo in /kibaosfs/workspace/crates/kibaosfs-core for zip - Update #1740345143 failed on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-cargo%20in%20%2Fkibaosfs%2Fworkspace%2Fcrates%2Fkibaosfs-core%20for%20zip%20-%20Update%20%231740345143-2026-11-30T14%3A32%3A58Z</id>
+    <updated>2026-11-30T14:33:39Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46440186693"/>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s).</summary>
+    <category term="ongoing"/>
+  </entry>
+  <entry>
+    <title>cargo in /kibaosfs/workspace/crates/kibaosfs-core for sevenz-rust2 - Update #1740345105 failed on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-cargo%20in%20%2Fkibaosfs%2Fworkspace%2Fcrates%2Fkibaosfs-core%20for%20sevenz-rust2%20-%20Update%20%231740345105-2026-11-30T14%3A32%3A57Z</id>
+    <updated>2026-11-30T14:33:33Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46440186403"/>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s).</summary>
+    <category term="ongoing"/>
   </entry>
 </feed>
