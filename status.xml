@@ -1,42 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>KibaOS build incidents</title>
-  <subtitle>Failing now: Build KibaOS (KibaOS), Delete all tags (KibaOS). Every other workflow is green.</subtitle>
+  <subtitle>No workflow is failing on main. Last update 30 November 2026, 04:03 UTC.</subtitle>
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-11-29T21:34:34Z</updated>
+  <updated>2026-11-30T03:38:22Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
   <entry>
     <title>Build KibaOS failed on main</title>
     <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-11-29T19%3A56%3A59Z</id>
-    <updated>2026-11-29T21:34:34Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46309830273"/>
-    <summary>KibaOS · GitHub Actions. 2 failed run(s).</summary>
+    <updated>2026-11-30T03:38:22Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46346133708"/>
+    <summary>KibaOS · GitHub Actions. 12 failed run(s).</summary>
     <category term="ongoing"/>
   </entry>
   <entry>
     <title>Build KibaOS recovered on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-11-29T13%3A26%3A35Z</id>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-11-29T14%3A22%3A42Z</id>
     <updated>2026-11-29T15:03:20Z</updated>
     <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46272493843"/>
-    <summary>KibaOS · GitHub Actions. 2 failed run(s). Recovered 2026-11-29T15:44:25Z.</summary>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s). Recovered 2026-11-29T15:44:25Z.</summary>
     <category term="resolved"/>
   </entry>
   <entry>
-    <title>Update build status recovered on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FWebsite-Update%20build%20status-2026-11-29T13%3A21%3A37Z</id>
-    <updated>2026-11-29T13:21:49Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/Website/actions/runs/46267036283"/>
-    <summary>Website · GitHub Actions. 1 failed run(s). Recovered 2026-11-29T16:32:02Z.</summary>
+    <title>trim-chromium recovered on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FLumen-trim-chromium-2026-11-25T14%3A03%3A33Z</id>
+    <updated>2026-11-25T14:25:37Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/Lumen/actions/runs/45632722047"/>
+    <summary>Lumen · GitHub Actions. 2 failed run(s). Recovered 2026-11-25T14:40:45Z.</summary>
     <category term="resolved"/>
-  </entry>
-  <entry>
-    <title>Delete all tags failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Delete%20all%20tags-2026-11-28T12%3A35%3A32Z</id>
-    <updated>2026-11-28T12:35:51Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46145424470"/>
-    <summary>KibaOS · GitHub Actions. 1 failed run(s).</summary>
-    <category term="ongoing"/>
   </entry>
 </feed>
