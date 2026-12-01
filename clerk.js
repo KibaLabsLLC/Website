@@ -19,6 +19,8 @@
 
   var state = {
     clerk: null,
+    user: null,
+    dashTab: '',
     signInMounted: false,
     profileMounted: false,
     profileUserId: null
@@ -44,6 +46,35 @@
 
   function hasAccountUi() {
     return !!$('[data-account-view]');
+  }
+
+  /* The signed-in dashboard is a full page of panels; the rail switches between
+     them. Tabs are wired before Clerk boots so the rail is never dead. */
+  function showDashTab(name) {
+    var tab = name || 'overview';
+    state.dashTab = tab;
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dash-tab]'), function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-dash-tab') === tab ? 'true' : 'false');
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dash-panel]'), function (panel) {
+      panel.hidden = panel.getAttribute('data-dash-panel') !== tab;
+    });
+
+    /* The profile component is heavy, so it is only mounted when first opened. */
+    if (tab === 'profile' && state.clerk && state.user) mountProfile(state.clerk, state.user);
+  }
+
+  function wireDashTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dash-tab]'), function (button) {
+      if (button.getAttribute('data-wired') === 'true') return;
+
+      button.setAttribute('data-wired', 'true');
+      button.addEventListener('click', function () {
+        showDashTab(button.getAttribute('data-dash-tab'));
+      });
+    });
   }
 
   /* pk_test_<base64 of the frontend API host plus "$"> — decode it, then make
@@ -130,6 +161,15 @@
     if (user.fullName) return user.fullName;
     if (user.username) return user.username;
     return 'KibaOS account';
+  }
+
+  function greetingName(user) {
+    var name = (user.fullName || user.username || '').trim();
+    if (name) return name.split(/\s+/)[0];
+
+    var address = primaryEmail(user);
+    if (address.indexOf('@') > 0) return address.split('@')[0];
+    return 'there';
   }
 
   function primaryEmail(user) {
@@ -242,6 +282,10 @@
   }
 
   function renderDashboard(clerk, user) {
+    state.user = user;
+    document.body.classList.add('account-signed-in');
+
+    setText('[data-account-greeting]', greetingName(user));
     setText('[data-account-name]', displayName(user));
     setText('[data-account-email]', primaryEmail(user));
     setText('[data-account-fact="id"]', user.id || '—');
@@ -251,7 +295,8 @@
     setText('[data-account-fact="emails"]', String((user.emailAddresses || []).length));
 
     renderAvatar(user);
-    mountProfile(clerk, user);
+    wireDashTabs();
+    showDashTab(state.dashTab || 'overview');
     showView('dash');
   }
 
@@ -263,6 +308,9 @@
       return;
     }
 
+    document.body.classList.remove('account-signed-in');
+    state.user = null;
+    state.dashTab = '';
     unmountProfile(clerk);
     mountSignIn(clerk);
     showView('gate');
@@ -332,6 +380,7 @@
     if (!hasAccountUi()) return;
 
     showView('loading');
+    wireDashTabs();
 
     if (!publishableKey) {
       showView('setup');
