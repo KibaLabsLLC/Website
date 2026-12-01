@@ -12,8 +12,8 @@
   var config = window.KIBA_CLERK || {};
   var publishableKey = typeof config.publishableKey === 'string' ? config.publishableKey.trim() : '';
 
-  /* The account page lives at the site root, like every other page. */
-  var ACCOUNT_URL = 'account.html';
+  /* Both pages live at the site root, like every other page. */
+  var DASHBOARD_URL = 'dashboard.html';
   var UI_BUNDLE = '/npm/@clerk/ui@1/dist/ui.browser.js';
   var JS_BUNDLE = '/npm/@clerk/clerk-js@6/dist/clerk.browser.js';
 
@@ -21,6 +21,7 @@
     clerk: null,
     user: null,
     dashTab: '',
+    redirecting: false,
     signInMounted: false,
     profileMounted: false,
     profileUserId: null
@@ -46,6 +47,12 @@
 
   function hasAccountUi() {
     return !!$('[data-account-view]');
+  }
+
+  /* dashboard.html is the signed-in app on its own page; account.html is the
+     sign-in gate and hands signed-in visitors straight to the dashboard. */
+  function isDashboardPage() {
+    return document.body.getAttribute('data-account-page') === 'dashboard';
   }
 
   /* The signed-in dashboard is a full page of panels; the rail switches between
@@ -238,8 +245,8 @@
 
     clerk.mountSignIn(node, {
       appearance: appearance(),
-      signInFallbackRedirectUrl: ACCOUNT_URL,
-      signUpFallbackRedirectUrl: ACCOUNT_URL
+      signInFallbackRedirectUrl: DASHBOARD_URL,
+      signUpFallbackRedirectUrl: DASHBOARD_URL
     });
 
     state.signInMounted = true;
@@ -283,7 +290,6 @@
 
   function renderDashboard(clerk, user) {
     state.user = user;
-    document.body.classList.add('account-signed-in');
 
     setText('[data-account-greeting]', greetingName(user));
     setText('[data-account-name]', displayName(user));
@@ -304,14 +310,28 @@
     var user = clerk.user;
 
     if (user) {
+      if (!isDashboardPage()) {
+        /* Signed in on the gate page: hand over to the dashboard page once. */
+        if (!state.redirecting) {
+          state.redirecting = true;
+          window.location.replace(DASHBOARD_URL);
+        }
+        return;
+      }
+
       renderDashboard(clerk, user);
       return;
     }
 
-    document.body.classList.remove('account-signed-in');
     state.user = null;
     state.dashTab = '';
     unmountProfile(clerk);
+
+    if (isDashboardPage()) {
+      showView('signedout');
+      return;
+    }
+
     mountSignIn(clerk);
     showView('gate');
   }
@@ -368,8 +388,8 @@
 
         return clerk.load({
           ui: { ClerkUI: window.__internal_ClerkUICtor },
-          signInFallbackRedirectUrl: ACCOUNT_URL,
-          signUpFallbackRedirectUrl: ACCOUNT_URL
+          signInFallbackRedirectUrl: DASHBOARD_URL,
+          signUpFallbackRedirectUrl: DASHBOARD_URL
         }).then(function () {
           return clerk;
         });

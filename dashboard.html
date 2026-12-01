@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard — KibaOS Account</title>
+    <meta name="description" content="Your KibaOS dashboard: profile, sign-in methods and sessions for kibaos.com and KibaOS." />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://kibaos.com/dashboard.html" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="author" content="Kiba Labs, LLC" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="main.js" defer></script>
+    <script src="clerk-config.js" defer></script>
+    <script src="clerk.js" defer></script>
+  </head>
+  <body class="account-page dashboard-page" data-account-page="dashboard">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="kiba-mark" viewBox="205 262 190 160">
+        <g fill="#5e88ce" stroke="#5e88ce" stroke-width="14" stroke-linejoin="round">
+          <path d="M221 404 L273 275 H379 L299 404 Z" />
+          <path d="M329 407 L352 366 L381 407 Z" />
+        </g>
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="header">
+      <div class="container container--wide header__inner">
+        <a class="brand" href="index.html" aria-label="KibaOS home">
+          <svg class="brand__mark" viewBox="0 0 190 160" aria-hidden="true" focusable="false"><use href="#kiba-mark" /></svg>
+          <span class="brand__name">KibaOS</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="kibaos.html">KibaOS</a></li>
+            <li><a class="nav__link" href="downloads.html">Downloads</a></li>
+            <li><a class="nav__link" href="docs.html">Documentation</a></li>
+            <li><a class="nav__link" href="news.html">Newsroom</a></li>
+            <li><a class="nav__link" href="about.html">About us</a></li>
+            <li><a class="nav__link" href="team.html">Team</a></li>
+            <li><a class="nav__link" href="account.html" aria-current="page">Account</a></li>
+            <li><a class="btn btn--primary btn--sm" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">Download</a></li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobile-nav" data-nav-drawer data-open="false">
+        <ul class="mobile-nav__list">
+          <li><a class="mobile-nav__link" href="kibaos.html">KibaOS</a></li>
+          <li><a class="mobile-nav__link" href="downloads.html">Downloads</a></li>
+          <li><a class="mobile-nav__link" href="funding.html">Funding</a></li>
+          <li><a class="mobile-nav__link" href="docs.html">Documentation</a></li>
+          <li><a class="mobile-nav__link" href="news.html">Newsroom</a></li>
+          <li><a class="mobile-nav__link" href="about.html">About us</a></li>
+          <li><a class="mobile-nav__link" href="team.html">Team</a></li>
+          <li><a class="mobile-nav__link" href="account.html" aria-current="page">Account</a></li>
+          <li><a class="mobile-nav__link" href="kibaos.html#faq">Questions</a></li>
+          <li><a class="mobile-nav__link" href="contact.html">Contact</a></li>
+          <li><a class="mobile-nav__link" href="directory.html">Site directory</a></li>
+          <li><a class="mobile-nav__link" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">Download</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main" class="dashboard-main">
+      <div class="container container--wide">
+        <h1 class="sr-only">Your KibaOS account dashboard</h1>
+        <div class="account-states" aria-live="polite">
+
+          <div class="account-loading" data-account-view="loading" hidden>
+            <div class="os-window">
+              <div class="os-window__bar" aria-hidden="true">
+                <svg class="os-window__mark" viewBox="0 0 190 160" focusable="false"><use href="#kiba-mark" /></svg>
+                <span class="os-window__title">Dashboard</span>
+                <span class="os-window__controls"><i></i><i></i><i></i></span>
+              </div>
+              <div class="os-window__body">
+                <p class="status-pill status-pill--busy">Loading your account…</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="account-note" data-account-view="signedout" hidden>
+            <h2 class="account-note__title">Sign in to open your dashboard.</h2>
+            <p class="account-note__body">
+              The dashboard holds your profile, the sign-in methods on your account and the sessions that are open.
+            </p>
+            <p class="account-note__actions">
+              <a class="btn btn--primary" href="account.html">Go to sign in</a>
+            </p>
+          </div>
+
+          <div class="account-note account-note--setup" data-account-view="setup" hidden>
+            <h2 class="account-note__title">Clerk is not connected yet.</h2>
+            <p class="account-note__body">
+              Add your Clerk publishable key to <code>clerk-config.js</code> —
+              <code>window.KIBA_CLERK.publishableKey</code> — and reload this page. The publishable key is
+              public; the secret key never belongs on this site.
+            </p>
+          </div>
+
+          <div class="account-note account-note--error" data-account-view="error" hidden>
+            <h2 class="account-note__title">Your dashboard could not be loaded.</h2>
+            <p class="account-note__body" data-account-error-message>
+              Check the publishable key in <code>clerk-config.js</code> and reload the page.
+            </p>
+            <p class="account-note__body">
+              Still stuck? Write to <a href="mailto:corporate@kibaos.com">corporate@kibaos.com</a>.
+            </p>
+          </div>
+
+            <div class="account-dash" data-account-view="dash" hidden>
+              <div class="os-shell">
+                <aside class="os-rail">
+                  <a class="os-rail__brand" href="index.html" aria-label="KibaOS home">
+                    <span class="os-rail__mark os-rail__mark--mascot">
+                      <img src="assets/kiba-mascot.webp" alt="" width="800" height="800" loading="lazy" decoding="async" />
+                    </span>
+                    <span class="os-rail__brand-copy">
+                      <span class="os-rail__brand-name">KibaOS</span>
+                      <span class="os-rail__brand-meta">Account</span>
+                    </span>
+                  </a>
+
+                  <div class="os-rail__user">
+                    <div class="account-avatar account-avatar--sm" data-account-avatar aria-hidden="true"></div>
+                    <div class="os-rail__user-copy">
+                      <p class="os-rail__user-name" data-account-name>—</p>
+                      <p class="os-rail__user-email" data-account-email>—</p>
+                    </div>
+                  </div>
+
+                  <nav class="os-rail__nav" aria-label="Account sections">
+                    <button class="os-rail__item" type="button" data-dash-tab="overview" aria-pressed="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>
+                      <span>Overview</span>
+                    </button>
+                    <button class="os-rail__item" type="button" data-dash-tab="profile" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
+                      <span>Profile and security</span>
+                    </button>
+                    <button class="os-rail__item" type="button" data-dash-tab="links" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+                      <span>Downloads and docs</span>
+                    </button>
+                  </nav>
+
+                  <div class="os-rail__foot">
+                    <span class="status-pill status-pill--ok">Signed in</span>
+                    <button class="btn btn--quiet btn--sm" type="button" data-account-signout>Sign out</button>
+                    <p class="os-rail__note">Sign-in is provided by Clerk. Kiba Labs never sees your password.</p>
+                  </div>
+                </aside>
+
+                <div class="os-main">
+                  <header class="os-topbar">
+                    <div class="os-topbar__copy">
+                      <p class="os-topbar__eyebrow">KibaOS Account</p>
+                      <p class="os-topbar__greeting">Welcome back, <span data-account-greeting>there</span>.</p>
+                      <p class="os-topbar__lede">
+                        Your profile, sign-in methods and sessions — the same account on kibaos.com and in KibaOS itself.
+                      </p>
+                    </div>
+                    <div class="os-topbar__actions">
+                      <a class="btn btn--primary btn--sm" href="downloads.html">Downloads</a>
+                      <a class="btn btn--quiet btn--sm" href="docs.html">Documentation</a>
+                    </div>
+                  </header>
+
+                  <p class="account-inline-error" data-account-inline-error role="alert" hidden></p>
+
+                  <section class="os-panel" data-dash-panel="overview" aria-label="Account overview">
+                    <ul class="os-stats">
+                      <li class="os-stat">
+                        <span class="os-stat__icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
+                        </span>
+                        <span class="os-stat__label">Member since</span>
+                        <span class="os-stat__value" data-account-fact="joined">—</span>
+                      </li>
+                      <li class="os-stat">
+                        <span class="os-stat__icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                        </span>
+                        <span class="os-stat__label">Last signed in</span>
+                        <span class="os-stat__value" data-account-fact="lastSignIn">—</span>
+                      </li>
+                      <li class="os-stat">
+                        <span class="os-stat__icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4" /><path d="M12 12h9M17 12v3M20.5 12v2.5" /></svg>
+                        </span>
+                        <span class="os-stat__label">Sign-in methods</span>
+                        <span class="os-stat__value" data-account-fact="methods">—</span>
+                      </li>
+                      <li class="os-stat">
+                        <span class="os-stat__icon">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg>
+                        </span>
+                        <span class="os-stat__label">Email addresses</span>
+                        <span class="os-stat__value" data-account-fact="emails">—</span>
+                      </li>
+                    </ul>
+
+                    <div class="os-grid os-grid--2">
+                      <article class="os-card">
+                        <div class="os-card__head">
+                          <span class="os-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><circle cx="9" cy="10" r="2" /><path d="M6 16c0-1.7 1.3-3 3-3s3 1.3 3 3" /><path d="M15 10h3M15 14h3" /></svg>
+                          </span>
+                          <h2>Account details</h2>
+                        </div>
+                        <dl class="os-details">
+                          <div>
+                            <dt>Account ID</dt>
+                            <dd><span class="mono" data-account-fact="id">—</span></dd>
+                          </div>
+                          <div>
+                            <dt>Sign-in provider</dt>
+                            <dd>Clerk</dd>
+                          </div>
+                          <div>
+                            <dt>Where it works</dt>
+                            <dd>Website and OS</dd>
+                          </div>
+                        </dl>
+                      </article>
+
+                      <article class="os-card os-card--tint">
+                        <div class="os-card__head">
+                          <span class="os-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.6v.2" /></svg>
+                          </span>
+                          <h2>What the account is for</h2>
+                        </div>
+                        <ul class="account-why">
+                          <li>Keep your name, photo and email addresses in one place.</li>
+                          <li>Review the sign-in methods and sessions that can reach your account.</li>
+                          <li>Close a session or delete the account yourself, at any time.</li>
+                        </ul>
+                      </article>
+                    </div>
+
+                    <div class="os-grid os-grid--2">
+                      <article class="os-card">
+                        <div class="os-card__head">
+                          <span class="os-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3" /><path d="M8 10V7a4 4 0 1 1 8 0v3" /></svg>
+                          </span>
+                          <h2>Your desktop stays yours</h2>
+                        </div>
+                        <p>
+                          Signing in gives you your profile and sessions, nothing more — no telemetry,
+                          no device list, no data collection.
+                        </p>
+                        <p><a class="inline" href="security.html">How KibaOS handles privacy</a></p>
+                      </article>
+                      <article class="os-card">
+                        <div class="os-card__head">
+                          <span class="os-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z" /></svg>
+                          </span>
+                          <h2>Website and OS</h2>
+                        </div>
+                        <p>
+                          The same KibaOS account covers kibaos.com and KibaOS, so your profile and
+                          sign-in methods follow you between them.
+                        </p>
+                        <p><a class="inline" href="privacypolicy.html">Read the privacy policy</a></p>
+                      </article>
+                    </div>
+                  </section>
+
+                  <section class="os-panel" data-dash-panel="profile" aria-label="Profile and security" hidden>
+                    <div class="os-panel__head">
+                      <h2>Profile and security</h2>
+                      <p>
+                        Update your details, add a sign-in method, turn on two-factor authentication,
+                        review active sessions or delete the account.
+                      </p>
+                    </div>
+                    <div class="os-card os-card--flush">
+                      <div data-account-profile></div>
+                    </div>
+                  </section>
+
+                  <section class="os-panel" data-dash-panel="links" aria-label="Downloads and documentation" hidden>
+                    <div class="os-panel__head">
+                      <h2>Downloads and documentation</h2>
+                      <p>Everything around the account: the install image, the handbook, build status and the release history.</p>
+                    </div>
+                    <ul class="os-links">
+                      <li>
+                        <a class="os-link" href="downloads.html">
+                          <span class="os-link__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16" /></svg>
+                          </span>
+                          <span class="os-link__copy">
+                            <span class="os-link__title">Download KibaOS</span>
+                            <span class="os-link__meta">Install images and checksums</span>
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="os-link" href="docs.html">
+                          <span class="os-link__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9l5 5v11H5z" /><path d="M14 4v5h5M8 13h8M8 17h5" /></svg>
+                          </span>
+                          <span class="os-link__copy">
+                            <span class="os-link__title">Documentation</span>
+                            <span class="os-link__meta">Install, configure and use KibaOS</span>
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="os-link" href="status.html">
+                          <span class="os-link__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 3 12 2.5-6H21" /></svg>
+                          </span>
+                          <span class="os-link__copy">
+                            <span class="os-link__title">Build status</span>
+                            <span class="os-link__meta">What is green right now</span>
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="os-link" href="changelog.html">
+                          <span class="os-link__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h9" /><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none" /></svg>
+                          </span>
+                          <span class="os-link__copy">
+                            <span class="os-link__title">Release history</span>
+                            <span class="os-link__meta">Every shipped change</span>
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="os-link" href="contact.html">
+                          <span class="os-link__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg>
+                          </span>
+                          <span class="os-link__copy">
+                            <span class="os-link__title">Contact Kiba Labs</span>
+                            <span class="os-link__meta">For anything the docs miss</span>
+                          </span>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="os-link" href="directory.html">
+                          <span class="os-link__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></svg>
+                          </span>
+                          <span class="os-link__copy">
+                            <span class="os-link__title">Site directory</span>
+                            <span class="os-link__meta">Every page on kibaos.com</span>
+                          </span>
+                        </a>
+                      </li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </div>
+
+        </div>
+
+        <noscript>
+          <p class="account-note account-note__body">The dashboard needs JavaScript turned on. Everything else on the site works without it.</p>
+        </noscript>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container container--wide">
+        <div class="footer__grid">
+          <div class="footer__about">
+            <a class="brand" href="index.html" aria-label="KibaOS home">
+              <svg class="brand__mark" viewBox="0 0 190 160" aria-hidden="true" focusable="false"><use href="#kiba-mark" /></svg>
+              <span class="brand__name">KibaOS</span>
+            </a>
+            <p>Made by Kiba Labs, LLC. Free and open to everyone.</p>
+            <p style="margin-top: 0.75rem;"><a class="feed-note" href="feed.xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Site updates feed (Atom)</a></p>
+          </div>
+          <div>
+            <h2 class="footer__heading">Get started</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="kibaos.html">KibaOS</a></li>
+              <li><a class="footer__link" href="downloads.html">Downloads</a></li>
+              <li><a class="footer__link" href="kibaos.html#install">Install guide</a></li>
+              <li><a class="footer__link" href="docs.html">Documentation</a></li>
+              <li><a class="footer__link" href="kibaos.html#faq">FAQ</a></li>
+              <li><a class="footer__link" href="compatibility.html">Compatibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__heading">Product</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="funding.html">Funding</a></li>
+              <li><a class="footer__link" href="technical.html">Technical details</a></li>
+              <li><a class="footer__link" href="changelog.html">Changelog</a></li>
+              <li><a class="footer__link" href="roadmap.html">Roadmap</a></li>
+              <li><a class="footer__link" href="security.html">Security</a></li>
+              <li><a class="footer__link" href="status.html">Build status</a></li>
+              <li><a class="footer__link" href="accessibility.html">Accessibility</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__heading">Project</h2>
+            <ul class="footer__list">
+              <li><a class="footer__link" href="about.html">About us</a></li>
+              <li><a class="footer__link" href="team.html">Team</a></li>
+              <li><a class="footer__link" href="account.html" aria-current="page">Account</a></li>
+              <li><a class="footer__link" href="directory.html">Site directory</a></li>
+              <li><a class="footer__link" href="news.html">Newsroom</a></li>
+              <li><a class="footer__link" href="contact.html">Contact</a></li>
+              <li><a class="footer__link" href="https://github.com/KibaLabsLLC/KibaOS" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a class="footer__link" href="https://sourceforge.net/projects/kibaos/" target="_blank" rel="noopener noreferrer">SourceForge</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <ul class="footer__legal-links" style="grid-column: 1 / -1;">
+            <li><a href="legal.html">Legal &amp; licenses</a></li>
+            <li><a href="privacypolicy.html">Privacy</a></li>
+            <li><a href="mtos.html">Mobile terms</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+          </ul>
+          <p>&copy; 2026 Kiba Labs, LLC. KibaOS is free and open-source software.</p>
+          <p>Linux&reg; is the registered trademark of Linus Torvalds in the U.S. and other countries. All other marks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

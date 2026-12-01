@@ -853,8 +853,12 @@ a.ship-card__value { color: var(--md-primary); font-weight: 600; }
 
 /* ---------- Sign-in gate ---------- */
 .account-section { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
-body.account-signed-in .os-banner { display: none; }
-body.account-signed-in .account-section { padding-top: clamp(0.9rem, 2.4vw, 1.6rem); }
+
+/* dashboard.html: the signed-in app on its own page, with no hero above it. */
+.dashboard-main { padding: clamp(1rem, 2.6vw, 1.6rem) 0 clamp(2rem, 5vw, 3rem); }
+.dashboard-page .os-shell { min-height: clamp(520px, calc(100vh - 200px), 1040px); }
+.dashboard-page .account-note { max-width: 720px; }
+.dashboard-page .account-loading { max-width: 860px; }
 .account-states { display: grid; gap: 1.25rem; }
 .account-states > [data-account-view][hidden] { display: none !important; }
 
@@ -868,6 +872,8 @@ body.account-signed-in .account-section { padding-top: clamp(0.9rem, 2.4vw, 1.6r
 .account-note__title { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
 .account-note__body { font-size: 0.9375rem; max-width: 68ch; }
 .account-note__body + .account-note__body { margin-top: 0.6rem; }
+.account-note__actions { margin-top: 1.15rem; }
+.account-note__actions .btn { text-decoration: none; }
 .account-note code { font-family: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, 'Courier New', monospace; font-size: 0.85em; background: rgba(255, 255, 255, 0.7); border-radius: 0.4rem; padding: 0.05rem 0.4rem; }
 .account-note a { color: inherit; font-weight: 600; }
 
