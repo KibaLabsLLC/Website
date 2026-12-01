@@ -814,9 +814,31 @@ a.ship-card__value { color: var(--md-primary); font-weight: 600; }
 .os-hero__chip--shield { background: #dcdffc; }
 .os-hero__note { max-width: 46ch; color: #43578a; font-size: 0.9rem; }
 
-.os-hero__art { display: grid; place-items: center; min-width: 0; min-height: 0; padding: clamp(0.4rem, 1.6vw, 0.9rem); border-radius: 34px; background: #fff; }
-.os-hero__mascot { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-@media (max-width: 899px) { .os-hero__mascot { height: auto; } }
+/* The art side is built around the official Gummi portrait: pastel shapes and
+   an orbit ring behind the same portrait the dashboard rail uses. */
+.os-hero__art { position: relative; display: grid; place-items: center; min-width: 0; min-height: clamp(248px, 34vw, 380px); overflow: hidden; border-radius: 34px; background: #fff; }
+.os-hero__blob { position: absolute; border-radius: 50%; }
+.os-hero__blob--a { left: -10%; bottom: -30%; width: 52%; aspect-ratio: 1; background: linear-gradient(150deg, #ece7ff, #d5cdfc); }
+.os-hero__blob--b { right: -8%; top: 8%; width: 42%; aspect-ratio: 1; background: linear-gradient(150deg, #e8efff, #cbdcff); }
+.os-hero__blob--c { left: 2%; top: -14%; width: 26%; aspect-ratio: 1; background: linear-gradient(150deg, #f4f0ff, #e2dafd); }
+.os-hero__ring { position: absolute; width: min(72%, 360px); aspect-ratio: 1; border-radius: 50%; border: 3px dashed #d3d7f8; }
+.os-hero__dot { position: absolute; border-radius: 50%; background: #b6b0ef; }
+.os-hero__dot--a { width: 9px; height: 9px; right: 15%; top: 20%; }
+.os-hero__dot--b { width: 7px; height: 7px; left: 12%; bottom: 22%; background: #9dbcfa; }
+.os-hero__tile { position: absolute; display: grid; place-items: center; border-radius: 24%; box-shadow: 0 14px 24px -18px rgba(40, 55, 140, 0.7); }
+.os-hero__tile svg { width: 46%; height: 46%; }
+.os-hero__tile--mint { left: 7%; top: 30%; width: clamp(34px, 4.8vw, 50px); aspect-ratio: 1; background: linear-gradient(150deg, #cdefda, #a8e0bd); color: #4aa876; transform: rotate(-12deg); }
+.os-hero__tile--lilac { right: 13%; top: 14%; width: clamp(28px, 4vw, 42px); aspect-ratio: 1; background: linear-gradient(150deg, #ded7fc, #c2b6f5); color: #6a53c9; transform: rotate(11deg); }
+.os-hero__tile--star { right: 6%; bottom: 22%; width: clamp(38px, 5.2vw, 56px); aspect-ratio: 1; background: linear-gradient(150deg, #d2c9f9, #b6a9f0); color: #5b46bd; transform: rotate(-7deg); }
+/* The official portrait already carries its own transparent background, so the
+   mascot sits straight on the pastel shapes — no frame, no crop, no redraw. */
+.os-hero__badge { position: relative; z-index: 2; display: grid; place-items: center; width: clamp(180px, 48%, 284px); aspect-ratio: 1; transform: translateY(5%); }
+.os-hero__mascot { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(22, 45, 110, 0.16)); -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, #000 84%, transparent 100%); }
+@media (max-width: 899px) {
+  .os-hero__badge { width: clamp(176px, 58%, 230px); }
+  .os-hero__tile--mint { top: 22%; }
+  .os-hero__tile--star { bottom: 14%; }
+}
 
 /* ---------- Windows ---------- */
 .os-window { background: #fff; border: 1px solid rgba(37, 99, 235, 0.07); border-radius: var(--os-radius-window); box-shadow: var(--os-shadow-window); overflow: hidden; }
