@@ -16,7 +16,7 @@
     <link rel="alternate" type="text/html" href="https://kibaos.com/"/>
     <id>https://kibaos.com/#updated-20261201</id>
     <updated>2026-12-01T00:00:00Z</updated>
-    <summary>Kiba Labs, LLC makes KibaOS: a calm, free, open-source desktop that never collects or sells your data. Our mission, how we work, and what we build.</summary>
+    <summary>Kiba Labs, LLC makes KibaOS: a calm, free, open-source desktop that collects hardware and telemetry data, but never personal data. Our mission, how we work, and what we build.</summary>
   </entry>
   <entry>
     <title>KibaOS — Fast. Simple. Limitless.</title>
@@ -37,7 +37,7 @@
     <link rel="alternate" type="text/html" href="https://kibaos.com/downloads.html"/>
     <id>https://kibaos.com/downloads.html#updated-20261201</id>
     <updated>2026-12-01T00:00:00Z</updated>
-    <summary>Download KibaOS free from SourceForge. Try it from a live USB stick before installing — no commitment, no data collection.</summary>
+    <summary>Download KibaOS free from SourceForge. Try it from a live USB stick before installing — no commitment, no personal data collected.</summary>
   </entry>
   <entry>
     <title>Documentation — KibaOS</title>

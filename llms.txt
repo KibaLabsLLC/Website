@@ -8,7 +8,7 @@ Key facts:
 - Browser: Chromium
 - Software: Files app, everyday tools (calculator, notes)
 - License: GNU GPL v3, free forever
-- Privacy: KibaOS does not collect or sell your data
+- Privacy: KibaOS collects hardware and telemetry data, but never personal data, and does not sell data
 - Updates: quiet background updates
 - Trial: run it live from an 8 GB USB stick without installing
 - Tagline: "Fast. Simple. Limitless."

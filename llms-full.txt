@@ -12,7 +12,7 @@ KibaOS pairs a hand-crafted desktop environment with a proven Linux foundation:
 - File management: the Files app.
 - Everyday tools: calculator, notes, and similar utilities.
 - Updates: quiet background updates; the system stays current without an update center.
-- Privacy: KibaOS does not collect or sell your data.
+- Privacy: KibaOS collects hardware and telemetry data, but never personal data, and does not sell data.
 - Trial: KibaOS runs as a live system from an 8 GB (or larger) USB stick, so it can be tested without installing anything.
 - First run: guided setup asks for language and accessibility preferences before the desktop appears.
 - License: GNU General Public License v3. KibaOS is free and open-source software, free forever.
@@ -61,7 +61,7 @@ KibaOS asks for accessibility preferences during first-run setup, before the des
 ## Website pages
 
 - KibaOS product page (https://kibaos.com/kibaos.html): product overview, features, install guide, FAQ.
-- Home (https://kibaos.com/) is the company home page of Kiba Labs, LLC, with its summarized mission statement: to put a calm, simple desktop in front of everyone, as free and open-source software that never collects or sells your data.
+- Home (https://kibaos.com/) is the company home page of Kiba Labs, LLC, with its summarized mission statement: to put a calm, simple desktop in front of everyone, as free and open-source software that collects hardware and telemetry data but never personal data.
 - About (https://kibaos.com/about.html): the company and its values.
 - Site directory (https://kibaos.com/directory.html): a simple navigation hub listing every page of the site, grouped by section.
 - Team (https://kibaos.com/team.html): the engineering team behind the project.
