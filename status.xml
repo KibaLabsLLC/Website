@@ -1,26 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>KibaOS build incidents</title>
-  <subtitle>Failing now: Build KibaOS (KibaOS). Every other workflow is green.</subtitle>
+  <subtitle>No workflow is failing on main. Last update 03 December 2026, 01:53 UTC.</subtitle>
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-12-02T01:48:46Z</updated>
+  <updated>2026-12-03T00:57:35Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
   <entry>
     <title>Build KibaOS failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-01T02%3A26%3A33Z</id>
-    <updated>2026-12-02T01:48:46Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/46786807194"/>
-    <summary>KibaOS · GitHub Actions. 20 failed run(s).</summary>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-02T01%3A23%3A25Z</id>
+    <updated>2026-12-03T00:57:35Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/47005777082"/>
+    <summary>KibaOS · GitHub Actions. 14 failed run(s).</summary>
     <category term="ongoing"/>
-  </entry>
-  <entry>
-    <title>trim-chromium recovered on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FLumen-trim-chromium-2026-11-25T14%3A03%3A33Z</id>
-    <updated>2026-11-25T14:25:37Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/Lumen/actions/runs/45632722047"/>
-    <summary>Lumen · GitHub Actions. 2 failed run(s). Recovered 2026-11-25T14:40:45Z.</summary>
-    <category term="resolved"/>
   </entry>
 </feed>
