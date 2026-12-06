@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>KibaOS build incidents</title>
-  <subtitle>No workflow is failing on main. Last update 05 December 2026, 20:56 UTC.</subtitle>
+  <subtitle>No workflow is failing on main. Last update 06 December 2026, 02:14 UTC.</subtitle>
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-12-05T18:35:14Z</updated>
+  <updated>2026-12-05T23:32:15Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
   <entry>
     <title>Build KibaOS failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-04T07%3A46%3A40Z</id>
-    <updated>2026-12-05T18:35:14Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/47554281061"/>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-04T08%3A49%3A36Z</id>
+    <updated>2026-12-05T23:32:15Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/47555412112"/>
     <summary>KibaOS · GitHub Actions. 17 failed run(s).</summary>
     <category term="ongoing"/>
   </entry>
