@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>KibaOS build incidents</title>
-  <subtitle>Failing now: Source integrity (KibaOS). Every other workflow is green.</subtitle>
+  <subtitle>Failing now: Build KibaOS (KibaOS), Source integrity (KibaOS). Every other workflow is green.</subtitle>
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-12-11T14:35:05Z</updated>
+  <updated>2026-12-12T03:42:32Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
   <entry>
-    <title>Source integrity failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-10T21%3A40%3A25Z</id>
-    <updated>2026-12-11T14:35:05Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/48802810208"/>
-    <summary>KibaOS · GitHub Actions. 3 failed run(s).</summary>
+    <title>Build KibaOS failed on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-11T19%3A57%3A29Z</id>
+    <updated>2026-12-12T03:42:32Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/48920503157"/>
+    <summary>KibaOS · GitHub Actions. 9 failed run(s).</summary>
     <category term="ongoing"/>
   </entry>
   <entry>
-    <title>Build KibaOS failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-07T20%3A44%3A47Z</id>
-    <updated>2026-12-11T05:40:11Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/48702753577"/>
-    <summary>KibaOS · GitHub Actions. 13 failed run(s).</summary>
+    <title>Source integrity failed on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-11T19%3A27%3A27Z</id>
+    <updated>2026-12-11T23:49:37Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/48900563442"/>
+    <summary>KibaOS · GitHub Actions. 8 failed run(s).</summary>
     <category term="ongoing"/>
   </entry>
 </feed>
