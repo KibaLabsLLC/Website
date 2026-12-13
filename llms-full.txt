@@ -29,7 +29,7 @@ Team:
 - Torter-RS — developer, known for Chamesle Linux at chamesle.org.
 - Cooper Hughes — tester and page archiver.
 - Jordan Stafford — tester.
-- Eric Le — programmer.
+- Eric Le — programmer and tester.
 
 ## Downloads and releases
 
