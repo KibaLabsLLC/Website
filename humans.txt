@@ -3,6 +3,8 @@ Founder & CEO (also R&D, HR, PR, maintainer): Remi Collins Mixo (assumed name of
 UI/UX Design: Christopher Fricks
 QA: Joseph Daniel
 Developer: Torter-RS (known for Chamesle Linux — chamesle.org)
+Programmer: Eric Le
+Tester: Jordan Stafford
 Organization: Kiba Labs, LLC (founded in Aurora, Missouri, USA)
 Site: https://kibaos.com/
 
@@ -17,7 +19,7 @@ Source: https://github.com/KibaLabsLLC/KibaOS
 Everyone who tests KibaOS on their hardware and reports back.
 
 /* SITE */
-Last update: 2026-11-26
+Last update: 2026-12-13
 Standards: HTML5, CSS, JavaScript
 Components: None — hand-written static HTML/CSS/JS
 Software: Any text editor

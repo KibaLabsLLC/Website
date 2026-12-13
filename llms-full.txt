@@ -27,6 +27,9 @@ Team:
 - Christopher Fricks — UI/UX design.
 - Joseph Daniel — QA.
 - Torter-RS — developer, known for Chamesle Linux at chamesle.org.
+- Cooper Hughes — tester and page archiver.
+- Jordan Stafford — tester.
+- Eric Le — programmer.
 
 ## Downloads and releases
 
