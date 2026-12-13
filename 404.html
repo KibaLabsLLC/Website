@@ -109,12 +109,18 @@
     </header>
 
     <main id="main">
-      <section class="error-stage">
-        <h1 class="type-line" aria-label="// 404"><span data-typewriter-text="// 404" aria-hidden="true">// 404</span></h1>
-        <p class="error-note">
-          This page could not be found. The link may be old, or the page may have moved.
-        </p>
-        <p style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
+      <section class="error-stage error-stage--art">
+        <h1 class="sr-only">404 — Page not found</h1>
+        <figure class="error-art">
+          <img
+            src="assets/404-gummi.jpg"
+            width="1672"
+            height="941"
+            alt="A dark blue picture with the large text 404, the message “Page not found. Gummi is trying to connect the wires…”, and the blue KibaOS mascot Gummi holding both ends of a white cable."
+            decoding="async"
+          />
+        </figure>
+        <p class="error-actions">
           <a class="btn btn--primary" href="index.html">Back to home</a>
           <a class="btn btn--quiet" href="kibaos.html">Explore KibaOS</a>
           <a class="btn btn--quiet" href="directory.html">Site directory</a>
