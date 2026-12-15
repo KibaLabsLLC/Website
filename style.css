@@ -414,14 +414,13 @@ p, li { text-wrap: pretty; }
 .team-grid { display: grid; gap: 1.25rem; }
 @media (min-width: 720px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
 .team-card { display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--md-surface-container-lowest); border: 1px solid var(--md-outline-variant); border-radius: var(--md-shape-lg-inc); padding: 2.2rem 1.8rem; box-shadow: var(--md-elevation-1); }
-.team-card__avatar { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; color: #fff; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 1.1rem; }
+.team-card__avatar { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; color: #fff; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 1.1rem; }
 .team-card__avatar--remi { background: linear-gradient(135deg, #a9bffa, #3a67b8); }
 .team-card__avatar--christopher { background: linear-gradient(135deg, #9fe0b8, #4d9e74); }
 .team-card__avatar--joseph { background: linear-gradient(135deg, #f7d488, #d29a3a); }
 .team-card__avatar--torter { background: linear-gradient(135deg, #d3c8f5, #7a5fc4); }
 .team-card__avatar--cooper { background: linear-gradient(135deg, #f5b8c8, #c4567f); }
 .team-card__avatar--jordan { background: linear-gradient(135deg, #a8e6e2, #3a9e97); }
-.team-card__avatar--eric { background: linear-gradient(135deg, #f7c9a4, #c47a3a); }
 .team-card__name { font-weight: 600; font-size: 1.28rem; letter-spacing: -0.02em; }
 .team-card__alias { color: var(--faint); font-size: 0.85rem; font-style: italic; margin-top: 0.25rem; }
 .team-card__role { display: inline-block; margin-top: 0.75rem; padding: 0.3rem 0.95rem; border-radius: var(--md-shape-full); background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 0.85rem; font-weight: 600; }
