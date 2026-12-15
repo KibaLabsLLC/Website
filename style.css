@@ -512,10 +512,15 @@ p, li { text-wrap: pretty; }
   padding: clamp(3rem, 8vw, 6rem) 1.5rem;
 }
 .error-stage .type-line { font-size: clamp(3rem, 1rem + 8vw, 6.5rem); margin-bottom: 0.5rem; }
-.error-stage--art { background-image: none; min-height: 0; padding: clamp(2rem, 6vw, 4rem) 1.5rem clamp(3rem, 7vw, 5rem); }
-.error-art { margin: 0; width: min(100%, 900px); }
-.error-art img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 24px 60px rgba(59, 103, 184, 0.25); }
-.error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.75rem 0 0; }
+.error-page { background: #101624; }
+.error-page .footer { display: none; }
+.error-stage--art { position: relative; display: block; overflow: hidden; background-image: none; background: #101624; height: calc(100svh - 65px); height: calc(100dvh - 65px); min-height: 320px; padding: 0; }
+.error-art { position: absolute; inset: 0; margin: 0; }
+.error-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 0; box-shadow: none; }
+.error-actions { position: absolute; left: 50%; bottom: clamp(1.25rem, 4vh, 2.5rem); transform: translateX(-50%); z-index: 1; width: max-content; max-width: calc(100% - 2rem); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 0; }
+.error-actions .btn--quiet { color: #fff; border-color: rgba(255, 255, 255, 0.55); }
+.error-actions .btn--quiet:hover { border-color: #fff; }
+@media (max-width: 639px), (max-height: 560px) { .error-art img { object-fit: contain; } }
 
 /* ---------- Build status ---------- */
 .mono { font-family: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, 'Courier New', monospace; }
