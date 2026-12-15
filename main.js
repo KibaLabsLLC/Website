@@ -186,7 +186,7 @@
     ['.cta__slab--a', 0.14],
     ['.cta__slab--b', 0.24],
     ['.stage__gif', -0.08],
-    ['.hero__banner', -0.05]
+    ['.hero__mascot-img', -0.05]
   ];
 
   function initParallax() {

@@ -183,15 +183,26 @@ p, li { text-wrap: pretty; }
 .md-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: 0.18; pointer-events: none; transform: scale(0); animation: md-ripple 520ms var(--md-ease-decelerate) forwards; }
 @keyframes md-ripple { to { transform: scale(1); opacity: 0; } }
 
-/* ---------- Hero: the banner is the hero ---------- */
-.hero { padding: clamp(1rem, 3vw, 2rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
-.hero__banner { display: block; width: 100%; border-radius: var(--md-shape-xl); background: var(--md-surface-container); box-shadow: var(--md-elevation-1); transform: translate3d(0, var(--md-parallax, 0px), 0); will-change: transform; }
-.hero__copy { display: grid; justify-items: center; text-align: center; gap: 1.75rem; padding-top: clamp(2rem, 5vw, 3.5rem); }
-.hero__lede { font-size: clamp(1.2rem, 1rem + 0.9vw, 1.6rem); line-height: 1.5; color: var(--muted); max-width: 34ch; letter-spacing: -0.01em; }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
+/* ---------- Hero: KibaOS wordmark with Gummi waving on the right ---------- */
+.hero { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
+.hero__layout { display: grid; gap: clamp(1.5rem, 4vw, 2.5rem); align-items: center; }
+.hero__copy { display: grid; justify-items: center; text-align: center; gap: 1.25rem; min-width: 0; }
+.hero__title { font-size: clamp(3.25rem, 2.2rem + 5.2vw, 5.75rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; color: var(--ink); }
+.hero__tagline { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--md-primary); }
+.hero__lede { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem); line-height: 1.5; color: var(--muted); max-width: 34ch; letter-spacing: -0.01em; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-top: 0.5rem; }
+.hero__mascot { display: grid; justify-items: center; margin: 0; min-width: 0; }
+.hero__mascot-img { display: block; width: min(68vw, 320px); height: auto; filter: drop-shadow(0 22px 28px rgba(22, 45, 110, 0.16)); transform: translate3d(0, var(--md-parallax, 0px), 0); will-change: transform; }
 .hero__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; list-style: none; font-size: 0.92rem; color: var(--faint); }
 .hero__facts li { display: inline-flex; align-items: center; gap: 0.5rem; }
 .hero__facts li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+@media (min-width: 900px) {
+  .hero__layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
+  .hero__copy { justify-items: start; text-align: left; }
+  .hero__actions, .hero__facts { justify-content: flex-start; }
+  .hero__mascot { justify-items: end; }
+  .hero__mascot-img { width: min(36vw, 470px); }
+}
 
 /* ---------- Sections ---------- */
 .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
