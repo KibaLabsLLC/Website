@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="133" height="28" role="img" aria-label="KibaOS build status: builds passing">
-  <title>KibaOS build status: builds passing</title>
-  <rect width="133" height="28" rx="14" fill="#e7f7ee"/>
-  <circle cx="16" cy="14" r="4.5" fill="#2f7a54"/>
-  <text x="28" y="18.5" font-family="Figtree, Roboto, system-ui, sans-serif" font-size="12" font-weight="600" fill="#2f7a54">builds passing</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="28" role="img" aria-label="KibaOS build status: build failing">
+  <title>KibaOS build status: build failing</title>
+  <rect width="126" height="28" rx="14" fill="#fdeaea"/>
+  <circle cx="16" cy="14" r="4.5" fill="#a63a3a"/>
+  <text x="28" y="18.5" font-family="Figtree, Roboto, system-ui, sans-serif" font-size="12" font-weight="600" fill="#a63a3a">build failing</text>
 </svg>
