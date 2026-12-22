@@ -1,5 +1,5 @@
 /* TEAM */
-Founder & CEO (also R&D, HR, PR, maintainer): Remi Collins Mixo (assumed name of Christopher Fox Junior)
+Founder & CEO (also R&D, HR, PR, maintainer): Remi Collins Mixo (known as Toffee; assumed name of Christopher Fox Junior)
 UI/UX Design: Christopher Fricks
 QA: Joseph Daniel
 Developer: Torter-RS (known for Chamesle Linux — chamesle.org)
