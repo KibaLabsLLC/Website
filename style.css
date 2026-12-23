@@ -194,7 +194,7 @@ p, li { text-wrap: pretty; }
 .hero__mascot { display: grid; justify-items: center; margin: 0; min-width: 0; }
 .hero__mascot-img { display: block; width: min(68vw, 320px); height: auto; filter: drop-shadow(0 22px 28px rgba(22, 45, 110, 0.16)); transform: translate3d(0, var(--md-parallax, 0px), 0); will-change: transform; }
 .hero__trailer { margin: clamp(1.75rem, 4vw, 3rem) auto 0; max-width: 880px; }
-.hero__trailer-video { display: block; width: 100%; height: auto; border-radius: var(--md-shape-lg); filter: drop-shadow(0 24px 36px rgba(22, 45, 110, 0.18)); }
+.hero__trailer-video { display: block; width: 100%; height: auto; margin-inline: auto; border-radius: var(--md-shape-xl); filter: drop-shadow(0 24px 36px rgba(22, 45, 110, 0.18)); }
 .desktop-preview__figure { margin: 0 auto; max-width: 880px; }
 .desktop-preview__img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 36px rgba(22, 45, 110, 0.18)); }
 .hero__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; list-style: none; font-size: 0.92rem; color: var(--faint); }
