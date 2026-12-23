@@ -655,6 +655,7 @@ h1, h2, h3 { letter-spacing: -0.005em; font-weight: 600; line-height: 1.15; }
 
 /* Sections and bands sit on M3 surface tiers */
 .section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.desktop-preview { padding-top: clamp(6rem, 12vw, 10rem); }
 .section--tight { padding-block: clamp(1.25rem, 3vw, 2rem); }
 .band--gray { background: var(--md-surface-container-low); }
 .page-hero { padding: clamp(2rem, 6vw, 4rem) 0 clamp(0.5rem, 2vw, 1rem); }
