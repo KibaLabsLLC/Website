@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>KibaOS build incidents</title>
-  <subtitle>Failing now: Build KibaOS (KibaOS), Source integrity (KibaOS). Every other workflow is green.</subtitle>
+  <subtitle>Failing now: Source integrity (KibaOS). Every other workflow is green.</subtitle>
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-12-24T07:40:00Z</updated>
+  <updated>2026-12-24T12:16:29Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
   <entry>
-    <title>Build KibaOS failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-24T02%3A18%3A18Z</id>
-    <updated>2026-12-24T07:40:00Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/51490192635"/>
-    <summary>KibaOS · GitHub Actions. 1 failed run(s).</summary>
-    <category term="ongoing"/>
-  </entry>
-  <entry>
     <title>Source integrity failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-22T13%3A08%3A02Z</id>
-    <updated>2026-12-23T10:35:39Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/51309759789"/>
-    <summary>KibaOS · GitHub Actions. 7 failed run(s).</summary>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-22T21%3A40%3A05Z</id>
+    <updated>2026-12-24T12:16:29Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/51581524240"/>
+    <summary>KibaOS · GitHub Actions. 8 failed run(s).</summary>
     <category term="ongoing"/>
   </entry>
   <entry>
     <title>Build KibaOS recovered on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-22T12%3A49%3A01Z</id>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-24T02%3A18%3A18Z</id>
+    <updated>2026-12-24T07:40:00Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/51490192635"/>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s). Recovered 2026-12-24T12:03:43Z.</summary>
+    <category term="resolved"/>
+  </entry>
+  <entry>
+    <title>Build KibaOS recovered on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-22T21%3A43%3A11Z</id>
     <updated>2026-12-23T09:15:47Z</updated>
     <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/51286187689"/>
-    <summary>KibaOS · GitHub Actions. 8 failed run(s). Recovered 2026-12-23T14:55:20Z.</summary>
+    <summary>KibaOS · GitHub Actions. 4 failed run(s). Recovered 2026-12-23T14:55:20Z.</summary>
     <category term="resolved"/>
   </entry>
 </feed>
