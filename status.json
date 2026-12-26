@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T00:59:45Z",
+  "generated_at": "2026-12-26T07:10:51Z",
   "generator": "scripts/fetch_status.py",
   "overall": {
     "state": "degraded",
@@ -18,16 +18,16 @@
   "stats": {
     "runs_passed_24h": {
       "passed": 5,
-      "total": 16
+      "total": 13
     },
-    "median_duration_s": 54,
+    "median_duration_s": 55,
     "latest_green": {
       "repo": "KibaLabsLLC/KibaOS",
-      "workflow": "Sync README to Wiki",
-      "build": "#33",
-      "commit": "d322d46",
-      "finished_at": "2026-12-25T03:40:46Z",
-      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51718665446"
+      "workflow": "Build KibaOS",
+      "build": "#882",
+      "commit": "f36d953",
+      "finished_at": "2026-12-26T05:43:08Z",
+      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51893572531"
     }
   },
   "running": [
@@ -36,32 +36,15 @@
       "repo": "KibaLabsLLC/Website",
       "repo_name": "Website",
       "workflow": "Update build status",
-      "build": "#83",
+      "build": "#84",
       "branch": "main",
-      "commit": "7326852",
+      "commit": "764c006",
       "message": "Update build status",
       "status": "running",
-      "started_at": "2026-12-26T00:59:31Z",
+      "started_at": "2026-12-26T07:10:43Z",
       "finished_at": null,
       "duration_s": null,
-      "url": "https://github.com/KibaLabsLLC/Website/actions/runs/51874352827",
-      "is_default_branch": true,
-      "status_raw": "in_progress"
-    },
-    {
-      "provider": "github",
-      "repo": "KibaLabsLLC/KibaOS",
-      "repo_name": "KibaOS",
-      "workflow": "Build KibaOS",
-      "build": "#881",
-      "branch": "main",
-      "commit": "f36d953",
-      "message": "Change runner to ubuntu-latest for all jobs",
-      "status": "running",
-      "started_at": "2026-12-26T00:32:28Z",
-      "finished_at": null,
-      "duration_s": null,
-      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51871360912",
+      "url": "https://github.com/KibaLabsLLC/Website/actions/runs/51913685842",
       "is_default_branch": true,
       "status_raw": "in_progress"
     },
@@ -88,27 +71,34 @@
     "trend": []
   },
   "release": {
-    "file": "kibaos-v868.iso",
-    "path": "/x86_64/kibaos-v868.iso",
-    "url": "https://sourceforge.net/projects/kibaos/files/x86_64/kibaos-v868.iso/download",
-    "published_at": "2026-12-24T16:49:32Z",
-    "size_bytes": 2067605504,
+    "file": "kibaos-v882.iso",
+    "path": "/x86_64/kibaos-v882.iso",
+    "url": "https://sourceforge.net/projects/kibaos/files/x86_64/kibaos-v882.iso/download",
+    "published_at": "2026-12-26T05:35:19Z",
+    "size_bytes": 2084192256,
     "ok": true,
     "detail": "SourceForge project kibaos",
     "kind": "image",
-    "version": "v868",
-    "checksum_file": "kibaos-v868.iso.sha256",
-    "checksum_url": "https://sourceforge.net/projects/kibaos/files/x86_64/kibaos-v868.iso.sha256/download",
-    "image_build": "868",
+    "version": "v882",
+    "checksum_file": "kibaos-v882.iso.sha256",
+    "checksum_url": "https://sourceforge.net/projects/kibaos/files/x86_64/kibaos-v882.iso.sha256/download",
+    "image_build": "882",
     "project_url": "https://sourceforge.net/projects/kibaos/files/"
   },
   "shipping": {
-    "built": null,
+    "built": {
+      "workflow": "Build KibaOS",
+      "build": "#882",
+      "commit": "f36d953",
+      "branch": "main",
+      "finished_at": "2026-12-26T05:43:08Z",
+      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51893572531"
+    },
     "published": {
-      "file": "kibaos-v868.iso",
-      "url": "https://sourceforge.net/projects/kibaos/files/x86_64/kibaos-v868.iso/download",
-      "published_at": "2026-12-24T16:49:32Z",
-      "image_build": "868"
+      "file": "kibaos-v882.iso",
+      "url": "https://sourceforge.net/projects/kibaos/files/x86_64/kibaos-v882.iso/download",
+      "published_at": "2026-12-26T05:35:19Z",
+      "image_build": "882"
     }
   },
   "pipelines": [
@@ -117,15 +107,15 @@
       "repo": "KibaLabsLLC/Website",
       "repo_name": "Website",
       "workflow": "Update build status",
-      "build": "#83",
+      "build": "#84",
       "branch": "main",
-      "commit": "7326852",
+      "commit": "764c006",
       "message": "Update build status",
       "status": "running",
-      "started_at": "2026-12-26T00:59:31Z",
+      "started_at": "2026-12-26T07:10:43Z",
       "finished_at": null,
       "duration_s": null,
-      "url": "https://github.com/KibaLabsLLC/Website/actions/runs/51874352827",
+      "url": "https://github.com/KibaLabsLLC/Website/actions/runs/51913685842",
       "is_default_branch": true,
       "status_raw": "in_progress"
     },
@@ -134,17 +124,17 @@
       "repo": "KibaLabsLLC/KibaOS",
       "repo_name": "KibaOS",
       "workflow": "Build KibaOS",
-      "build": "#881",
+      "build": "#882",
       "branch": "main",
       "commit": "f36d953",
       "message": "Change runner to ubuntu-latest for all jobs",
-      "status": "running",
-      "started_at": "2026-12-26T00:32:28Z",
-      "finished_at": null,
-      "duration_s": null,
-      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51871360912",
+      "status": "success",
+      "started_at": "2026-12-26T03:58:13Z",
+      "finished_at": "2026-12-26T05:43:08Z",
+      "duration_s": 6295,
+      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51893572531",
       "is_default_branch": true,
-      "status_raw": "in_progress"
+      "status_raw": "success"
     },
     {
       "provider": "github",
@@ -238,17 +228,51 @@
       "repo": "KibaLabsLLC/Website",
       "repo_name": "Website",
       "workflow": "Update build status",
+      "build": "#84",
+      "branch": "main",
+      "commit": "764c006",
+      "message": "Update build status",
+      "status": "running",
+      "started_at": "2026-12-26T07:10:43Z",
+      "finished_at": null,
+      "duration_s": null,
+      "url": "https://github.com/KibaLabsLLC/Website/actions/runs/51913685842",
+      "is_default_branch": true,
+      "status_raw": "in_progress"
+    },
+    {
+      "provider": "github",
+      "repo": "KibaLabsLLC/KibaOS",
+      "repo_name": "KibaOS",
+      "workflow": "Build KibaOS",
+      "build": "#882",
+      "branch": "main",
+      "commit": "f36d953",
+      "message": "Change runner to ubuntu-latest for all jobs",
+      "status": "success",
+      "started_at": "2026-12-26T03:58:13Z",
+      "finished_at": "2026-12-26T05:43:08Z",
+      "duration_s": 6295,
+      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51893572531",
+      "is_default_branch": true,
+      "status_raw": "success"
+    },
+    {
+      "provider": "github",
+      "repo": "KibaLabsLLC/Website",
+      "repo_name": "Website",
+      "workflow": "Update build status",
       "build": "#83",
       "branch": "main",
       "commit": "7326852",
       "message": "Update build status",
-      "status": "running",
+      "status": "success",
       "started_at": "2026-12-26T00:59:31Z",
-      "finished_at": null,
-      "duration_s": null,
+      "finished_at": "2026-12-26T00:59:51Z",
+      "duration_s": 20,
       "url": "https://github.com/KibaLabsLLC/Website/actions/runs/51874352827",
       "is_default_branch": true,
-      "status_raw": "in_progress"
+      "status_raw": "success"
     },
     {
       "provider": "github",
@@ -259,13 +283,13 @@
       "branch": "main",
       "commit": "f36d953",
       "message": "Change runner to ubuntu-latest for all jobs",
-      "status": "running",
+      "status": "failed",
       "started_at": "2026-12-26T00:32:28Z",
-      "finished_at": null,
-      "duration_s": null,
+      "finished_at": "2026-12-26T03:56:28Z",
+      "duration_s": 12240,
       "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51871360912",
       "is_default_branch": true,
-      "status_raw": "in_progress"
+      "status_raw": "failure"
     },
     {
       "provider": "github",
@@ -606,43 +630,24 @@
       "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51718665476",
       "is_default_branch": true,
       "status_raw": "failure"
-    },
+    }
+  ],
+  "incidents": [
     {
-      "provider": "github",
-      "repo": "KibaLabsLLC/KibaOS",
-      "repo_name": "KibaOS",
-      "workflow": "Sync README to Wiki",
-      "build": "#33",
-      "branch": "main",
-      "commit": "d322d46",
-      "message": "feat(installer): add graphical internet recovery (#668)",
-      "status": "success",
-      "started_at": "2026-12-25T03:40:28Z",
-      "finished_at": "2026-12-25T03:40:46Z",
-      "duration_s": 18,
-      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51718665446",
-      "is_default_branch": true,
-      "status_raw": "success"
-    },
-    {
+      "state": "resolved",
       "provider": "github",
       "repo": "KibaLabsLLC/KibaOS",
       "repo_name": "KibaOS",
       "workflow": "Build KibaOS",
-      "build": "#872",
-      "branch": "main",
-      "commit": "01108aa",
-      "message": "Remove custom kernel and restore Arch kernel (#667)",
-      "status": "failed",
-      "started_at": "2026-12-25T01:32:27Z",
-      "finished_at": "2026-12-25T01:54:07Z",
-      "duration_s": 1300,
-      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51702401031",
-      "is_default_branch": true,
-      "status_raw": "failure"
-    }
-  ],
-  "incidents": [
+      "failed_runs": 4,
+      "first_failure_at": "2026-12-25T03:42:02Z",
+      "last_failure_at": "2026-12-26T03:56:28Z",
+      "resolved_at": "2026-12-26T05:43:08Z",
+      "commit": "f36d953",
+      "message": "Change runner to ubuntu-latest for all jobs",
+      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51871360912",
+      "branch": "main"
+    },
     {
       "state": "ongoing",
       "provider": "github",
@@ -656,21 +661,6 @@
       "commit": "f36d953",
       "message": "Change runner to ubuntu-latest for all jobs",
       "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51858704382",
-      "branch": "main"
-    },
-    {
-      "state": "ongoing",
-      "provider": "github",
-      "repo": "KibaLabsLLC/KibaOS",
-      "repo_name": "KibaOS",
-      "workflow": "Build KibaOS",
-      "failed_runs": 4,
-      "first_failure_at": "2026-12-25T01:32:27Z",
-      "last_failure_at": "2026-12-25T19:09:09Z",
-      "resolved_at": null,
-      "commit": "833ac41",
-      "message": "fix(installer): simplify USB boot menu (#671)",
-      "url": "https://github.com/KibaLabsLLC/KibaOS/actions/runs/51817872990",
       "branch": "main"
     }
   ]
