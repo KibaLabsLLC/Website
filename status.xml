@@ -9,10 +9,10 @@
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
   <entry>
     <title>Source integrity failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-25T06%3A10%3A32Z</id>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-25T11%3A46%3A31Z</id>
     <updated>2026-12-26T15:54:41Z</updated>
     <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/51970579639"/>
-    <summary>KibaOS · GitHub Actions. 7 failed run(s).</summary>
+    <summary>KibaOS · GitHub Actions. 6 failed run(s).</summary>
     <category term="ongoing"/>
   </entry>
   <entry>
