@@ -5,15 +5,15 @@
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-12-27T20:12:49Z</updated>
+  <updated>2026-12-28T00:35:07Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
   <entry>
-    <title>Build KibaOS failed on main</title>
+    <title>Build KibaOS recovered on main</title>
     <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-27T18%3A03%3A27Z</id>
     <updated>2026-12-27T20:12:49Z</updated>
     <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/52149388462"/>
-    <summary>KibaOS · GitHub Actions. 1 failed run(s).</summary>
-    <category term="ongoing"/>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s). Recovered 2026-12-28T00:35:07Z.</summary>
+    <category term="resolved"/>
   </entry>
   <entry>
     <title>Source integrity failed on main</title>
