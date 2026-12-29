@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>KibaOS build incidents</title>
-  <subtitle>Failing now: Source integrity (KibaOS). Every other workflow is green.</subtitle>
+  <subtitle>Failing now: Build KibaOS (KibaOS), Source integrity (KibaOS). Every other workflow is green.</subtitle>
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-12-29T02:48:15Z</updated>
+  <updated>2026-12-29T21:44:34Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
+  <entry>
+    <title>Build KibaOS failed on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-29T18%3A43%3A26Z</id>
+    <updated>2026-12-29T21:44:34Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/52588622507"/>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s).</summary>
+    <category term="ongoing"/>
+  </entry>
   <entry>
     <title>Source integrity failed on main</title>
     <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-25T22%3A38%3A54Z</id>
