@@ -5,8 +5,16 @@
   <id>https://kibaos.com/status.xml</id>
   <link rel="self" href="https://kibaos.com/status.xml"/>
   <link rel="alternate" href="https://kibaos.com/status.html"/>
-  <updated>2026-12-28T00:35:07Z</updated>
+  <updated>2026-12-29T02:48:15Z</updated>
   <author><name>Kiba Labs, LLC</name><uri>https://kibaos.com/</uri></author>
+  <entry>
+    <title>Source integrity failed on main</title>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-25T20%3A14%3A22Z</id>
+    <updated>2026-12-29T02:48:15Z</updated>
+    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/52435119598"/>
+    <summary>KibaOS · GitHub Actions. 5 failed run(s).</summary>
+    <category term="ongoing"/>
+  </entry>
   <entry>
     <title>Build KibaOS recovered on main</title>
     <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-27T18%3A03%3A27Z</id>
@@ -16,19 +24,11 @@
     <category term="resolved"/>
   </entry>
   <entry>
-    <title>Source integrity failed on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Source%20integrity-2026-12-25T14%3A24%3A52Z</id>
-    <updated>2026-12-26T15:54:41Z</updated>
-    <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/51970579639"/>
-    <summary>KibaOS · GitHub Actions. 4 failed run(s).</summary>
-    <category term="ongoing"/>
-  </entry>
-  <entry>
     <title>Build KibaOS recovered on main</title>
-    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-25T14%3A25%3A02Z</id>
+    <id>https://kibaos.com/status.xml#KibaLabsLLC%2FKibaOS-Build%20KibaOS-2026-12-26T00%3A32%3A28Z</id>
     <updated>2026-12-26T03:56:28Z</updated>
     <link rel="alternate" href="https://github.com/KibaLabsLLC/KibaOS/actions/runs/51871360912"/>
-    <summary>KibaOS · GitHub Actions. 3 failed run(s). Recovered 2026-12-26T05:43:08Z.</summary>
+    <summary>KibaOS · GitHub Actions. 1 failed run(s). Recovered 2026-12-26T05:43:08Z.</summary>
     <category term="resolved"/>
   </entry>
 </feed>
